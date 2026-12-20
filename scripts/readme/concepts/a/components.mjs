@@ -81,7 +81,7 @@ function renderHero(theme) {
     [
       { text: PROFILE.openTo.types.join(' · '), fill: t.fg2, after: 10 },
       { text: '/', fill: t.faint, after: 10 },
-      { text: PROFILE.openTo.note.replace(' · ', ' · worldwide · '), fill: t.muted },
+      { text: PROFILE.openTo.note, fill: t.muted },
     ],
     { x: X, y: 178, ...MONO },
   )
