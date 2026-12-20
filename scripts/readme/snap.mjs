@@ -31,7 +31,7 @@ if (!names.length) {
 
 const PHONE = 358 // README content width on a 390px-wide phone
 
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/opt/pw-browsers/chromium' })
+const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {})
 // Tall viewport: Chromium does not run animations in off-screen SVG images.
 const page = await browser.newPage({ deviceScaleFactor: 2, viewport: { width: 1000, height: 4000 } })
 for (const name of names) {

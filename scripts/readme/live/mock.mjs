@@ -10,10 +10,6 @@
 //  mockCalendar() SYNTHESISES one (deterministic, seeded) that reproduces
 //  those numbers exactly — it only exists to give the calendar a shape in
 //  previews and to exercise the streak maths. Its pattern is not real data.
-//
-//  mockUptime() is one status check of the four sites made from a build
-//  sandbox while designing the colophon (curl -L, 15 s timeout); CI measures
-//  them fresh on every run.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { summarise, addDays } from './github.mjs'
@@ -103,21 +99,4 @@ export function mockData() {
   // (no repository count in the snapshot, so none is shown)
   data.publicOnly = true
   return data
-}
-
-/** SAMPLE status check (preview only): one real measurement from a build sandbox. */
-export function mockUptime(sites) {
-  const sample = {
-    'dualmindlab.tech': [200, 293],
-    'arena.dualmindlab.tech': [200, 744],
-    'docs.dualmindlab.tech': [200, 629],
-    'pixelproof.dualmindlab.tech': [200, 417],
-  }
-  return {
-    checkedAt: MOCK.fetchedAt,
-    sites: sites.map((s) => {
-      const [status, ms] = sample[s.host] ?? [200, 400]
-      return { ...s, ok: true, status, ms }
-    }),
-  }
 }

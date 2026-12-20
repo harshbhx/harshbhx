@@ -310,3 +310,77 @@ export const CTA = {
   body: 'I’m open to remote work worldwide — freelance first, contract and full-time too — and happy to work under NDA. Tell me what you’re building.',
   signoff: '— Harsh',
 }
+
+// ── Redesign (concepts a and b) ─────────────────────────────────────────────
+// The four projects both concepts feature, in this order. Every field comes
+// from WORK / ARENA above: `line` shortens that entry's own deck or summary,
+// `proof` repeats one of its figures or its pipeline steps. No new claims.
+const W_ = Object.fromEntries(WORK.map((w) => [w.key, w]))
+const pick = (key, label) => W_[key].links.find((l) => l.label === label)
+
+export const FEATURED = [
+  {
+    key: 'tarang',
+    name: W_.tarang.name,
+    tag: 'Voice AI · live radio',
+    award: { tier: 'gold', short: '1st place', event: 'Sarvam Bulbul Build Challenge' },
+    line: W_.tarang.deck,
+    proof: { kind: 'steps', items: W_.tarang.pipeline.map((p) => p.step) },
+    stack: ['TypeScript', 'Workers', 'Durable Objects', 'Bulbul V4 Flash'],
+    link: pick('tarang', 'tarang-fm.dualmindlab.tech'),
+    source: pick('tarang', 'Source'),
+  },
+  {
+    key: 'halo',
+    name: W_.halo.name,
+    tag: 'On-device face recognition',
+    award: { tier: 'silver', short: '2nd place', event: 'Devpost Build With AI' },
+    line: 'A phone web app for face blindness: an earbud says who someone is and how you know them. Faces never leave the phone.',
+    proof: { kind: 'steps', items: W_.halo.pipeline.map((p) => p.step) },
+    stack: ['React 19', 'TF.js', 'AES-GCM', 'Workers'],
+    link: pick('halo', 'halo.dualmindlab.tech'),
+    source: pick('halo', 'Source'),
+  },
+  {
+    key: 'ratchet',
+    name: W_.ratchet.name,
+    tag: 'Distillation gateway',
+    award: { tier: 'built', short: 'Built', event: W_.ratchet.event },
+    line: W_.ratchet.deck,
+    // results measured 22–24 Oct 2026 on exams the adapters never saw (see WORK)
+    proof: { kind: 'metrics', items: W_.ratchet.results.exams.map((e) => ({ label: e.task, before: e.before, after: e.after })) },
+    stack: ['Python', 'FastAPI', 'Nemotron', 'LoRA'],
+    link: pick('ratchet', 'ratchet.dualmindlab.tech'),
+    source: pick('ratchet', 'Source'),
+  },
+  {
+    key: 'arena',
+    name: ARENA.name,
+    tag: 'AI model evaluation',
+    award: { tier: 'live', short: 'Live', event: 'DualMind Labs' },
+    line: 'Two AI models answer the same prompt with their names hidden; the community votes before they are revealed.',
+    proof: { kind: 'figure', value: ARENA.proof[0].value, label: ARENA.proof[0].label },
+    stack: ['.NET', 'Supabase', 'Cloudflare', 'Azure'],
+    link: { label: ARENA.url, href: ARENA.href },
+    source: { label: 'Docs', href: LINKS.docs.href },
+  },
+]
+
+// Everything else, as one line of real text under the featured cards.
+export const MORE = WORK.filter((w) => !FEATURED.some((f) => f.key === w.key)).map((w) => ({
+  name: w.name,
+  kind: w.kind.split(' · ')[0],
+  href: (w.links.find((l) => /dualmindlab\.tech$/.test(l.label)) || w.links.find((l) => l.label === 'Source'))?.href ?? null,
+}))
+
+// Profile view counter: komarev.com/ghpvc (free, no sign-up, open source).
+// GitHub keeps no history of profile views, so a counter only counts from the
+// day it is installed. This one is keyed to the profile's old username: that
+// counter was on this README from March to 13 Oct 2026, so its number is real
+// history (views from 13 Oct until this redesign went uncounted). Set `key`
+// to 'harshbhx' to start a fresh count at 0 instead.
+export const COUNTER = {
+  base: 'https://komarev.com/ghpvc/',
+  key: 'HarshBhanushali07',
+  label: 'Profile views',
+}

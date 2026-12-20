@@ -1,25 +1,20 @@
-// Renders the daily, data-driven images of the profile ("live-pair" and
-// "live-full" in readme.mjs PAGE) and writes <name>-{dark,light}.svg:
-//
-//   numbers    GitHub, this morning — box score (live/cards.mjs)        half
-//   languages  languages by code size (live/cards.mjs)                  half
-//   calendar   contribution calendar, last 12 months (live/calendar.mjs) full
-//   colophon   colophon + status check of the linked sites (live/colophon.mjs) full
+// Renders the daily, data-driven images of every concept (concepts/*/live.mjs,
+// the "live-pair" blocks of each concept's PAGE) and writes
+// <name>-{dark,light}.svg — both concepts' images, so switching concepts in
+// concept.mjs never waits for a new daily run.
 //
 // Runs daily in .github/workflows/profile-assets.yml, which publishes the
 // output to the `output` branch the README links to.
 //
 //   node live.mjs --out <dir> [--user harshbhx] [--exclude repo-a,repo-b]
-//       queries the GitHub GraphQL API and checks the sites (live/uptime.mjs).
+//       queries the GitHub GraphQL API.
 //       Token: STATS_TOKEN (sees private repos) if set, else GITHUB_TOKEN; a
 //       rejected STATS_TOKEN falls back to GITHUB_TOKEN with a CI warning.
 //       Exits non-zero when the GitHub API fails, so CI keeps the previously
-//       published images. A site that is down is printed in the colophon and
-//       never fails the run.
+//       published images.
 //
 //   node live.mjs --out <dir> --mock
-//       preview-only: renders from live/mock.mjs (sample data and a sample
-//       status check), no network.
+//       preview-only: renders from live/mock.mjs (sample data), no network.
 //
 //   node live.mjs --validate-schema <schema.docs.graphql>
 //       checks every query live.mjs sends against GitHub's public schema
@@ -29,16 +24,12 @@
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
-import { THEMES } from './lib/theme.mjs'
 import { padForPair, padForFull } from './lib/svg.mjs'
-import { pairSide, isFull, PAGE } from './readme.mjs'
-import { CARDS } from './live/cards.mjs'
-import { CALENDAR } from './live/calendar.mjs'
-import { COLOPHON } from './live/colophon.mjs'
-import { SITES, checkSites } from './live/uptime.mjs'
+import { pairSide, isFull } from './readme.mjs'
+import { CONCEPTS } from './concepts/index.mjs'
 import { QUERIES, AuthError, fetchActivity, summarise } from './live/github.mjs'
 
-const IMAGES = [...CARDS, CALENDAR, COLOPHON]
+const IMAGES = Object.values(CONCEPTS).flatMap((c) => c.LIVE.map((image) => ({ ...image, themes: c.THEMES })))
 
 const { values: args } = parseArgs({
   options: {
@@ -63,7 +54,7 @@ async function liveData() {
     ['GITHUB_TOKEN', process.env.GITHUB_TOKEN],
   ].filter(([, v]) => v)
   if (!tokens.length) throw new Error('neither STATS_TOKEN nor GITHUB_TOKEN is set (or pass --mock for a preview)')
-  if (tokens[0][0] !== 'STATS_TOKEN') annotate('notice', 'STATS_TOKEN is not set: the numbers, calendar and languages count public repositories and public contributions only.')
+  if (tokens[0][0] !== 'STATS_TOKEN') annotate('notice', 'STATS_TOKEN is not set: the activity and languages images count public repositories and public contributions only.')
   const exclude = args.exclude.split(',').map((s) => s.trim()).filter(Boolean)
   for (const [i, [name, token]] of tokens.entries()) {
     try {
@@ -96,13 +87,15 @@ async function validateSchema(file) {
   if (bad) throw new Error(`${bad} invalid quer${bad === 1 ? 'y' : 'ies'}`)
 }
 
-/** Every live image must have a slot on the page, and every slot an image. */
+/** In every concept, each live image must have a slot on the page, and every slot an image. */
 function checkPage() {
-  const names = new Set(IMAGES.map((c) => c.name))
-  const slots = PAGE.filter(([kind]) => kind === 'live-pair' || kind === 'live-full').flatMap(([, ...n]) => n)
-  const missing = slots.filter((n) => !names.has(n))
-  const unused = [...names].filter((n) => !slots.includes(n))
-  if (missing.length || unused.length) throw new Error(`live images and readme.mjs PAGE disagree (no renderer: ${missing.join(', ') || '—'}; not on the page: ${unused.join(', ') || '—'})`)
+  for (const [key, c] of Object.entries(CONCEPTS)) {
+    const names = new Set(c.LIVE.map((x) => x.name))
+    const slots = c.PAGE.filter(([kind]) => kind === 'live-pair' || kind === 'live-full').flatMap(([, ...n]) => n)
+    const missing = slots.filter((n) => !names.has(n))
+    const unused = [...names].filter((n) => !slots.includes(n))
+    if (missing.length || unused.length) throw new Error(`concept ${key}: live images and PAGE disagree (no renderer: ${missing.join(', ') || '—'}; not on the page: ${unused.join(', ') || '—'})`)
+  }
 }
 
 async function main() {
@@ -116,26 +109,16 @@ async function main() {
     console.log('! --mock: rendering PREVIEW-ONLY sample data (see live/mock.mjs), not live stats')
     const mock = await import('./live/mock.mjs')
     data = mock.mockData()
-    data.uptime = mock.mockUptime(SITES)
   } else {
     data = await liveData()
-    console.log('· status check of the linked sites')
-    data.uptime = await checkSites({ log: console.log })
-    const down = data.uptime.sites.filter((s) => !s.ok)
-    if (down.length) annotate('warning', `site check: ${down.map((s) => `${s.host} (${s.status ? `HTTP ${s.status}` : s.error})`).join(', ')} down — shown in the colophon`)
-    const away = data.uptime.sites.filter((s) => s.turnedAway)
-    if (away.length) annotate('notice', `site check: ${away.map((s) => `${s.host} (HTTP ${s.status})`).join(', ')} answered with a challenge or rate limit — counted as up, status code printed in the colophon`)
   }
-  console.log(
-    `  ${data.total} contributions since ${data.since} · streak ${data.streak.current.days}d (longest ${data.streak.longest.days}d) · ` +
-      `${data.languages.length} language entries · ${data.uptime.sites.filter((s) => s.ok).length}/${data.uptime.sites.length} sites up`,
-  )
+  console.log(`  ${data.total} contributions since ${data.since} · streak ${data.streak.current.days}d (longest ${data.streak.longest.days}d) · ${data.languages.length} language entries`)
 
   // render everything before writing anything, so a failure never leaves a partial set
   const files = []
   for (const image of IMAGES) {
-    for (const theme of Object.keys(THEMES)) {
-      const svg = image.render(THEMES[theme], data)
+    for (const theme of Object.keys(image.themes)) {
+      const svg = image.render(image.themes[theme], data)
       if (!svg.startsWith('<svg') || !svg.includes('<title')) throw new Error(`${image.name}: render() must return a full SVG document`)
       const m = svg.match(/^<svg[^>]*width="([\d.]+)" height="([\d.]+)"/)
       if (!m || Number(m[1]) !== image.width || Number(m[2]) !== image.height) throw new Error(`${image.name}: unexpected SVG size ${m && `${m[1]}×${m[2]}`}`)

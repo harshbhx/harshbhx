@@ -1,0 +1,94 @@
+name: README preview
+
+# Builds the profile README for every design concept and screenshots it the
+# way github.com lays it out: light and dark, desktop (846px column) and phone
+# (390px screen). The daily images are rendered from real GitHub data with
+# this run's token. Nothing is published: the screenshots and the built
+# assets/ + README.md (default concept) are uploaded as artifacts.
+#
+#   gh run download <run-id> -n readme-preview   # PNGs, one folder per concept
+#   gh run download <run-id> -n readme-build     # assets/ + README.md
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/readme-preview.yml
+      - scripts/readme/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: readme-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    name: Build and screenshot each concept
+    # Playwright 1.56 (package-lock.json) has no Chromium build for Ubuntu 26.04
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: scripts/readme
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: scripts/readme/package-lock.json
+
+      - name: Install dependencies and Chromium
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      # Real numbers for the screenshots. Falls back to the preview-only mock
+      # data if the API is unavailable, with a warning on the run.
+      - name: Render the daily images
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! node live.mjs --out "$RUNNER_TEMP/live" --exclude "${GITHUB_REPOSITORY#*/}"; then
+            echo "::warning::GitHub API unavailable: the screenshots use live/mock.mjs sample data."
+            node live.mjs --out "$RUNNER_TEMP/live" --mock
+          fi
+
+      # The default concept is built last, so the workspace ends up with the
+      # README.md that should be committed.
+      - name: Build and screenshot
+        env:
+          PREVIEW_VIEWS: "279"
+        run: |
+          default="$(node -e "import('./concept.mjs').then((m) => console.log(m.DEFAULT_CONCEPT))")"
+          for c in $(ls concepts | grep -v '\.mjs$' | grep -vx "$default") "$default"; do
+            echo "::group::concept $c"
+            README_CONCEPT="$c" node build.mjs
+            node preview.mjs "$RUNNER_TEMP/preview/concept-$c" --live "$RUNNER_TEMP/live"
+            rm -f "$RUNNER_TEMP/preview/concept-$c"/*.html
+            echo "::endgroup::"
+          done
+          mkdir -p "$RUNNER_TEMP/build"
+          cp -r ../../assets ../../README.md "$RUNNER_TEMP/build/"
+          if [ -n "$(git status --porcelain -- ../../assets ../../README.md)" ]; then
+            echo "::notice::The committed assets/ or README.md differ from this build; the readme-build artifact holds the rebuilt files."
+          fi
+
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v7
+        with:
+          name: readme-preview
+          path: ${{ runner.temp }}/preview
+          retention-days: 14
+
+      - name: Upload built files
+        uses: actions/upload-artifact@v7
+        with:
+          name: readme-build
+          path: ${{ runner.temp }}/build
+          retention-days: 14

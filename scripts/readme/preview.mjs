@@ -3,10 +3,14 @@
 //
 //   node preview.mjs <out-dir> [--live <dir>]
 //
-// --live: folder holding the daily images rendered by live.mjs (numbers,
-//         languages, calendar, colophon — the files the workflow publishes to
-//         the `output` branch), e.g. from `node live.mjs --out <dir> --mock`.
-//         Missing ones show as a dashed placeholder of the real image's size.
+// --live: folder holding the daily images rendered by live.mjs (the files the
+//         workflow publishes to the `output` branch), e.g. from
+//         `node live.mjs --out <dir>` or `--mock`. Missing ones show as a
+//         dashed placeholder of the real image's size.
+//
+// The view counter is never requested: komarev counts every load, so each
+// screenshot would add views. A local stand-in badge of the same size and
+// colours takes its place (PREVIEW_VIEWS sets the number it shows).
 // Writes desktop-dark.png, desktop-light.png, phone-dark.png, phone-light.png
 // plus <name>-<n>.png slices of each (≤1500px tall) for easy viewing.
 
@@ -17,9 +21,8 @@ import { marked } from 'marked'
 import { chromium, firefox } from 'playwright'
 import { ASSET_BASE, OUTPUT_BASE, pairSide, isFull } from './readme.mjs'
 import { PAIR_GUTTER, FULL_GUTTER } from './lib/svg.mjs'
-import { CARDS } from './live/cards.mjs'
-import { CALENDAR } from './live/calendar.mjs'
-import { COLOPHON } from './live/colophon.mjs'
+import { CONCEPTS } from './concepts/index.mjs'
+import { COUNTER } from './content.mjs'
 
 const require = createRequire(import.meta.url)
 const args = process.argv.slice(2)
@@ -33,7 +36,7 @@ const assets = `${root}assets/`
 let md = readFileSync(`${root}README.md`, 'utf8')
 
 // Dashed stand-in with the real image's size and transparent side margins.
-const LIVE = new Map([...CARDS, CALENDAR, COLOPHON].map((c) => [c.name, c]))
+const LIVE = new Map(Object.values(CONCEPTS).flatMap((c) => c.LIVE).map((c) => [c.name, c]))
 const placeholder = (file) => {
   const name = file.replace(/-(dark|light)\.svg$/, '')
   const img = LIVE.get(name)
@@ -52,6 +55,17 @@ md = md.replace(new RegExp(OUTPUT_BASE.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&') +
   return local && existsSync(local) ? `file://${local}` : placeholder(file)
 })
 
+// Stand-in for the komarev badge (flat-square, its colours taken from the URL).
+const views = process.env.PREVIEW_VIEWS || '000'
+md = md.replace(new RegExp(COUNTER.base.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&') + '\\?[^"]+', 'g'), (url) => {
+  const q = new URLSearchParams(url.replace(/&amp;/g, '&').split('?')[1])
+  const label = q.get('label') || 'Profile views'
+  const lw = Math.round(label.length * 6.4 + 12)
+  const vw = Math.round(views.length * 7.2 + 12)
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${lw + vw}" height="20"><rect width="${lw}" height="20" fill="#${q.get('labelColor')}"/><rect x="${lw}" width="${vw}" height="20" fill="#${q.get('color')}"/><g fill="#fff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11"><text x="6" y="14">${label}</text><text x="${lw + 6}" y="14">${views}</text></g></svg>`
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg)
+})
+
 const body = marked.parse(md, { gfm: true })
 const css = (theme) => readFileSync(require.resolve(`github-markdown-css/github-markdown-${theme}.css`), 'utf8')
 
@@ -67,7 +81,7 @@ body{margin:0;background:${theme === 'dark' ? '#0d1117' : '#ffffff'}}
 // FIREFOX=/path/to/firefox renders with Firefox instead (cross-browser check)
 const browser = process.env.FIREFOX
   ? await firefox.launch({ executablePath: process.env.FIREFOX })
-  : await chromium.launch({ executablePath: process.env.CHROMIUM || '/opt/pw-browsers/chromium' })
+  : await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {})
 for (const [name, theme, width] of [
   ['desktop-dark', 'dark', 1280],
   ['desktop-light', 'light', 1280],

@@ -1,10 +1,9 @@
 name: Update profile assets
 
-# publish: builds the daily images the profile README uses — the numbers and
-#   languages pair, the contribution calendar and the colophon with its status
-#   check of the linked sites, all rendered by scripts/readme/live.mjs — and
-#   publishes them to the `output` branch. Generating them here instead of
-#   hot-linking public services avoids rate limits and paused deployments.
+# publish: builds the daily images the profile README uses — GitHub activity
+#   and languages for every design concept, rendered by scripts/readme/live.mjs
+#   — and publishes them to the `output` branch. Generating them here instead
+#   of hot-linking public services avoids rate limits and paused deployments.
 # verify: on every push and pull request that touches the generator, checks
 #   that the committed assets/ and README.md are what scripts/readme builds,
 #   that the daily images still render, and that the GraphQL queries the
@@ -116,16 +115,13 @@ jobs:
         run: npm ci --omit=dev
 
       # Without a STATS_TOKEN secret the built-in token only sees public
-      # repositories and public contributions, so the languages image is
-      # labelled "public repos". To count private work too, add a STATS_TOKEN
+      # repositories and public contributions, so the languages image says
+      # "public repositories". To count private work too, add a STATS_TOKEN
       # secret (classic PAT with `read:user` and `repo` scopes). If it expires,
       # live.mjs falls back to the built-in token and leaves a warning on the run.
       # live.mjs exits non-zero when the GitHub API fails, which stops the job
       # before publishing, so the previously published images stay in place.
-      # The colophon's site check (one GET per site from this runner, 15 s
-      # timeout, one retry after 3 s) never fails the job: a site that is down
-      # is printed in red and flagged with a warning on the run.
-      - name: Numbers, languages, calendar and colophon
+      - name: GitHub activity and languages
         working-directory: scripts/readme
         # The profile repo itself is excluded so the generator code does not skew languages.
         run: node live.mjs --out ../../dist --exclude "${GITHUB_REPOSITORY#*/}"

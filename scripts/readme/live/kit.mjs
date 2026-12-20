@@ -1,19 +1,10 @@
-// Shared pieces of the daily images (live/cards.mjs, calendar.mjs,
-// colophon.mjs): the publication grid, the kicker row and footer every card
-// in the issue uses, date/number formatting in IST, and text guards for
-// strings that come from the API (language names) or vary day to day.
+// Shared pieces of the daily images (concepts/*/live.mjs): number and date
+// formatting in IST, and text guards for strings that come from the API
+// (language names) or vary day to day.
 //
 // Layout must never throw on plausible live data — CI would then keep
 // yesterday's images. Anything that depends on the numbers degrades
 // (smaller size, shorter wording) instead of asserting.
-
-import { r1 } from '../lib/svg.mjs'
-import { hairline, runs } from '../lib/editorial.mjs'
-
-export const P = 28 // card padding (DESIGN.md)
-export const KICK_Y = 40 // kicker baseline (same as stack-*, hire, now)
-export const KICK_RULE = 54 // hairline under the kicker row
-export const KICK = { font: 'mono-500', size: 11, tracking: 0.14, upper: true }
 
 // ── numbers & dates ─────────────────────────────────────────────────────────
 
@@ -119,46 +110,3 @@ export function sizeToFit(d, str, { font, size, max, min = size * 0.6, tracking 
   while (s > min && d.measure(str, { font, size: s, tracking }) > max) s -= 1
   return s
 }
-
-// ── chrome ──────────────────────────────────────────────────────────────────
-
-/**
- * Kicker row as on every card in the issue: terra label + muted continuation
- * on the left, muted meta on the right, hairline underneath.
- */
-export function kickerRow(d, { label, rest = '', right = '', x0 = P, x1 = d.w - P }) {
-  const t = d.t
-  const a = runs(d, [{ text: label, fill: t.terra, after: rest ? 8 : 0 }, ...(rest ? [{ text: rest, fill: t.muted }] : [])], { x: x0, y: KICK_Y, ...KICK })
-  let rw = 0
-  let r = ''
-  if (right) {
-    const s = fit(d, right, { ...KICK, max: Math.max(40, x1 - a.x - 20) })
-    rw = d.measure(s, KICK)
-    r = d.text(s, { x: x1, y: KICK_Y, ...KICK, fill: t.muted, anchor: 'end' })
-  }
-  return { svg: a.svg + r + hairline(d, x0, x1, KICK_RULE), end: a.x, rightW: rw }
-}
-
-/** Footer: hairline at H − 50, mono caps left and a serif-italic note right at H − 26. */
-export function footer(d, { left, note }) {
-  const t = d.t
-  const y = d.h - 26
-  const nw = note ? d.measure(note, { font: 'serif-400i', size: 16 }) : 0
-  const l = left ? fit(d, left, { ...KICK, max: d.w - 2 * P - nw - 20 }) : ''
-  return (
-    hairline(d, P, d.w - P, d.h - 50) +
-    (l ? d.text(l, { x: P, y: y - 1, ...KICK, fill: t.muted }) : '') +
-    (note ? d.text(note, { x: d.w - P, y, font: 'serif-400i', size: 16, fill: t.muted, anchor: 'end' }) : '')
-  )
-}
-
-/** Dotted leader between two x positions on a baseline (as in the toolbox index). */
-export function leaders(d, a, b, base) {
-  const x1 = Math.ceil(a)
-  const x2 = Math.floor(b)
-  if (x2 - x1 < 10) return ''
-  return `<path d="M${x1} ${r1(base - 0.5)}H${x2}" stroke="${d.t.faint}" stroke-width="1.15" stroke-linecap="round" stroke-dasharray="0 4"/>`
-}
-
-/** Wrap in a staggered entrance. */
-export const fade = (svg, delay, cls = 'fade-up') => `<g class="${cls}" style="animation-delay:${delay.toFixed(2)}s">${svg}</g>`
