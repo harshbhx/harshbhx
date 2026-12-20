@@ -12,8 +12,7 @@
 
 import { createDoc, PHONE_CSS } from '../../lib/svg.mjs'
 import { measure } from '../../lib/fonts.mjs'
-import { liveDot, runs } from '../../lib/editorial.mjs'
-import { photo, fits } from '../../lib/ui.mjs'
+import { photo, fits, liveDot, runs } from '../../lib/ui.mjs'
 import { LAYOUT } from '../../lib/theme.mjs'
 import { PROFILE, LINKS, FEATURED, STACK, CTA, HIRE } from '../../content.mjs'
 
@@ -27,24 +26,26 @@ const MONO = { font: 'mono-500', size: 11, tracking: 0.12, upper: true }
 const tierColor = (t, tier) => ({ gold: t.gold, silver: t.silver, live: t.green, built: t.muted }[tier] ?? t.muted)
 const tierSoft = (t, tier) => ({ gold: t.goldSoft, silver: t.silverSoft, live: t.greenSoft, built: 'none' }[tier] ?? 'none')
 
-/** Rounded pill drawn by hand: { svg, w }. */
+/** Rounded pill drawn by hand; padding, icon and dot scale with the type size. Returns { svg, w }. */
 function badge(d, label, { x, y, h = 24, fg, bg = 'none', border, icon, dot = false, anchor = 'start', size = 10.5 }) {
+  const k = size / 10.5
   const f = { font: 'mono-500', size, tracking: 0.12, upper: true }
   const tw = d.measure(label, f)
-  const lead = icon ? 13 + 6 : dot ? 7 + 7 : 0
-  const w = 10 + lead + tw + 10
+  const pad = 10 * k
+  const lead = icon ? 19 * k : dot ? 15 * k : 0
+  const w = pad + lead + tw + pad
   const x0 = anchor === 'end' ? x - w : x
   const cy = y + h / 2
-  const parts = [`<rect x="${x0}" y="${y}" width="${w.toFixed(1)}" height="${h}" rx="${h / 2}" fill="${bg}"${border ? ` stroke="${border}"` : ''}/>`]
-  if (icon) parts.push(d.icon(icon, { x: x0 + 10, y: cy - 6.5, size: 13, color: fg, stroke: 2.2 }))
-  if (dot) parts.push(liveDot(d, x0 + 13.5, cy, 3.5, fg, { loop: false }))
-  parts.push(d.text(label, { x: x0 + 10 + lead, y: cy + 3.8, ...f, fill: fg }))
+  const parts = [`<rect x="${x0.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${h}" rx="${h / 2}" fill="${bg}"${border ? ` stroke="${border}"` : ''}/>`]
+  if (icon) parts.push(d.icon(icon, { x: x0 + pad, y: cy - 6.5 * k, size: 13 * k, color: fg, stroke: 2.2 }))
+  if (dot) parts.push(liveDot(d, x0 + pad + 3.5 * k, cy, 3.5 * k, fg))
+  parts.push(d.text(label, { x: x0 + pad + lead, y: cy + size * 0.36, ...f, fill: fg }))
   return { svg: parts.join(''), w }
 }
 
 // ───────────────────────────── hero ─────────────────────────────
 
-const HERO_H = 360
+const HERO_H = 384
 const TILES = [
   { tier: 'gold', icon: 'trophy', kicker: '1st place', title: FEATURED[0].name, sub: FEATURED[0].award.event },
   { tier: 'silver', icon: 'medal', kicker: '2nd place', title: FEATURED[1].name, sub: FEATURED[1].award.event },
@@ -88,8 +89,8 @@ function renderHero(theme) {
   fits('hero terms', terms.x, R)
   dt.push(terms.svg)
 
-  const TY = 212
-  const TH = 120
+  const TY = 222
+  const TH = 128
   const GAP = 12
   const TW = (R - P - 2 * GAP) / 3
   TILES.forEach((x, i) => {
@@ -99,8 +100,8 @@ function renderHero(theme) {
       `<rect x="${tx.toFixed(1)}" y="${TY}" width="${TW.toFixed(1)}" height="${TH}" rx="12" fill="${t.inset}" stroke="${t.border}"/>`,
       d.icon(x.icon, { x: tx + 18, y: TY + 19, size: 15, color: c, stroke: 2.1 }),
       d.text(x.kicker, { x: tx + 42, y: TY + 31, ...MONO, fill: c }),
-      d.text(x.title, { x: tx + 18, y: TY + 72, font: 'sans-600', size: 24, tracking: -0.01, fill: t.fg }),
-      d.text(x.sub, { x: tx + 18, y: TY + 98, font: 'sans-400', size: 13.5, fill: t.muted }),
+      d.text(x.title, { x: tx + 18, y: TY + 76, font: 'sans-600', size: 24, tracking: -0.01, fill: t.fg }),
+      d.text(x.sub, { x: tx + 18, y: TY + 102, font: 'sans-400', size: 13.5, fill: t.muted }),
     ]
     fits(`hero tile ${i} sub`, tx + 18 + d.measure(x.sub, { font: 'sans-400', size: 13.5 }), tx + TW - 14)
     dt.push(`<g class="tile" style="animation-delay:${(0.15 + i * 0.08).toFixed(2)}s">${g.join('')}</g>`)
@@ -121,18 +122,18 @@ function renderHero(theme) {
   const pOpen = badge(d, 'Open to work', { x: PR, y: 46, h: 44, anchor: 'end', fg: t.green, bg: t.greenSoft, dot: true, size: 26 })
   fits('phone name vs badge', PX + d.measure(first, { font: 'sans-600', size: 60 }) + 20, PR - pOpen.w)
   ph.push(pOpen.svg)
-  ph.push(d.text(`${hlLead}${PROFILE.deckHighlight} —`, { x: PP, y: 212, font: 'sans-400', size: 31, fill: t.fg }))
-  ph.push(d.text(hlTail.replace(/^\s*—\s*/, ''), { x: PP, y: 250, font: 'sans-400', size: 31, fill: t.fg2 }))
+  ph.push(d.text(`${hlLead}${PROFILE.deckHighlight} —`, { x: PP, y: 214, font: 'sans-400', size: 31, fill: t.fg }))
+  ph.push(d.text(hlTail.replace(/^\s*—\s*/, ''), { x: PP, y: 254, font: 'sans-400', size: 31, fill: t.fg2 }))
   fits('phone pitch', PP + d.measure(`${hlLead}${PROFILE.deckHighlight} —`, { font: 'sans-400', size: 31 }), PR)
-  const PTY = 274
+  const PTY = 282
   const PTW = (PR - PP - 2 * 12) / 3
   TILES.forEach((x, i) => {
     const tx = PP + i * (PTW + 12)
     const c = tileColor(x)
-    ph.push(`<rect x="${tx.toFixed(1)}" y="${PTY}" width="${PTW.toFixed(1)}" height="74" rx="14" fill="${t.inset}" stroke="${t.border}"/>`)
-    ph.push(d.text(x.kicker, { x: tx + 16, y: PTY + 30, font: 'mono-500', size: 26, tracking: 0.04, upper: true, fill: c }))
+    ph.push(`<rect x="${tx.toFixed(1)}" y="${PTY}" width="${PTW.toFixed(1)}" height="88" rx="16" fill="${t.inset}" stroke="${t.border}"/>`)
+    ph.push(d.text(x.kicker, { x: tx + 16, y: PTY + 36, font: 'mono-500', size: 26, tracking: 0.04, upper: true, fill: c }))
     const tsz = 29
-    ph.push(d.text(x.title, { x: tx + 16, y: PTY + 62, font: 'sans-600', size: tsz, fill: t.fg }))
+    ph.push(d.text(x.title, { x: tx + 16, y: PTY + 72, font: 'sans-600', size: tsz, fill: t.fg }))
     fits(`phone tile ${i}`, tx + 16 + Math.max(d.measure(x.title, { font: 'sans-600', size: tsz }), d.measure(x.kicker, { font: 'mono-500', size: 26, tracking: 0.04, upper: true })), tx + PTW - 10)
   })
   d.add(`<g class="ph">${ph.join('')}</g>`)
@@ -334,8 +335,9 @@ function stackLayout(groups) {
 }
 
 const STACK_SPLIT = [
-  { name: 'a-stack-ai', title: 'AI & data', groups: STACK.filter((g) => ['AI', 'Data'].includes(g.group)) },
-  { name: 'a-stack-build', title: 'Build & ship', groups: STACK.filter((g) => ['Build', 'Run'].includes(g.group)) },
+  // AI + Run and Build + Data wrap to the same number of chip rows
+  { name: 'a-stack-ai', title: 'AI & cloud', groups: ['AI', 'Run'].map((k) => STACK.find((g) => g.group === k)) },
+  { name: 'a-stack-build', title: 'Code & data', groups: ['Build', 'Data'].map((k) => STACK.find((g) => g.group === k)) },
 ].map((s) => ({ ...s, layout: stackLayout(s.groups) }))
 const STACK_H = Math.ceil(Math.max(...STACK_SPLIT.map((s) => s.layout.bottom)) + 26)
 

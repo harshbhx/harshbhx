@@ -34,7 +34,7 @@ const dark = {
   button: '#f0f3f6',
   buttonFg: '#0d1117',
 
-  // names the shared primitives in lib/svg.mjs and lib/editorial.mjs read
+  // names the shared primitives in lib/svg.mjs read
   rule: '#f0f3f6',
   ruleSoft: '#262d37',
   grid: 'rgba(240,243,246,0.09)',

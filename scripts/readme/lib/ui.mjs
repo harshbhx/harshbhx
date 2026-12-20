@@ -1,6 +1,7 @@
 // Small helpers shared by the two redesign concepts (concepts/a, concepts/b):
-// an embedded photo, the contribution grid maths for the live cards, and a
-// fit-or-throw guard. Drawing primitives live in svg.mjs.
+// an embedded photo, a status dot, styled text runs, the contribution grid
+// maths for the daily cards, and a fit-or-throw guard. Drawing primitives
+// live in svg.mjs.
 
 import { readFileSync } from 'node:fs'
 import { r1 } from './svg.mjs'
@@ -27,6 +28,32 @@ export function photo(d, file, natW, natH) {
     const frame = stroke ? `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="${r}" fill="none" stroke="${stroke}" stroke-opacity="${strokeOpacity}"/>` : ''
     return { svg: `<g clip-path="url(#${cid})">${inner}</g>${frame}`, h }
   }
+}
+
+/**
+ * Status dot (green = open / live). It pulses four times, then rests as a
+ * solid dot; `loop: true` keeps it pulsing (class pulse-live) — at most one
+ * such signal per image, since any running animation keeps the browser
+ * re-rasterising the whole SVG.
+ */
+export function liveDot(d, cx, cy, r = 3.6, color = d.t.green, { loop = false } = {}) {
+  return `<circle class="${loop ? 'pulse-live' : 'pulse'}" cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(r)}" fill="${color}"/><circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(r)}" fill="${color}"/>`
+}
+
+/** Text segments left to right on one baseline; returns { svg, x } (x = end). */
+export function runs(d, segs, { x, y, size, font = 'sans-400', fill = d.t.fg2, tracking = 0, upper = false }) {
+  let cx = x
+  const out = []
+  for (const s of segs) {
+    const seg = typeof s === 'string' ? { text: s } : s
+    const f = seg.font || font
+    const sz = seg.size || size
+    const tr = seg.tracking ?? tracking
+    const up = seg.upper ?? upper
+    out.push(d.text(seg.text, { x: cx, y, font: f, size: sz, fill: seg.fill || fill, tracking: tr, upper: up }))
+    cx += d.measure(seg.text, { font: f, size: sz, tracking: tr, upper: up }) + (seg.after || 0)
+  }
+  return { svg: out.join(''), x: cx }
 }
 
 /** Throw during the build if something would overflow its box. */

@@ -12,8 +12,7 @@
 
 import { createDoc, PHONE_CSS } from '../../lib/svg.mjs'
 import { measure } from '../../lib/fonts.mjs'
-import { liveDot, runs } from '../../lib/editorial.mjs'
-import { photo, fits } from '../../lib/ui.mjs'
+import { photo, fits, liveDot, runs } from '../../lib/ui.mjs'
 import { LAYOUT } from '../../lib/theme.mjs'
 import { PROFILE, LINKS, FEATURED, STACK, CTA } from '../../content.mjs'
 

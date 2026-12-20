@@ -137,8 +137,8 @@ function renderLanguages(theme, data) {
 
   d.add(`<path d="M${P} 252H${R}" stroke="${t.ruleSoft}"/>`)
   const n = data.languages.reduce((a, l) => a + (l.other ? l.count : 1), 0)
-  const scope = data.publicOnly ? 'public repositories' : 'my repositories'
-  d.add(d.text(`${plural(n, 'language')} across ${scope} · measured by GitHub Linguist`, { x: P, y: 278, font: 'sans-400', size: 12.5, fill: t.muted }))
+  const note = `${plural(n, 'language')}${data.publicOnly ? ' in public repositories' : ''} · measured by GitHub Linguist`
+  d.add(d.text(fit(d, note, { font: 'sans-400', size: 12.5, max: R - P }), { x: P, y: 278, font: 'sans-400', size: 12.5, fill: t.muted }))
   return d.end()
 }
 
