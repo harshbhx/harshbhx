@@ -18,9 +18,9 @@ import { PROFILE, LINKS, FEATURED, STACK, CTA } from '../../content.mjs'
 
 const FULL = LAYOUT.full // 850
 const HALF = LAYOUT.half // 415
-const P = 28 // full-width side margin
+const P = 20 // side margin: the same on full-width and half images, so text edges line up
 const PP = 36 // phone-layer side margin
-const HP = 6 // halves: text starts just inside the image
+const HP = 20 // halves (see P)
 const KICK = { font: 'mono-500', size: 11, tracking: 0.14, upper: true }
 
 /** Heavy rule with a hairline under it, as under a newspaper masthead. */
@@ -36,7 +36,7 @@ const WINS = FEATURED.filter((f) => ['gold', 'silver'].includes(f.award.tier))
 
 // ───────────────────────────── masthead ─────────────────────────────
 
-const MAST_H = 440
+const MAST_H = 460
 
 function renderMasthead(theme) {
   const d = createDoc({ width: FULL, height: MAST_H, theme, title: `${PROFILE.name} — ${PROFILE.role}`, desc: MAST_ALT })
@@ -88,7 +88,7 @@ function renderMasthead(theme) {
   fits('masthead types', P + 18 + d.measure(types, { ...KICK, size: 10.5 }), colR)
 
   // the wins, as a ruled strip under the page
-  const SY = 358
+  const SY = 370
   dt.push(hair(d, P, R, SY))
   const cols = [
     ...WINS.map((w) => ({ big: w.award.short, line: w.award.event, small: w.name })),
@@ -120,13 +120,13 @@ function renderMasthead(theme) {
   ph.push(d.text(last, { x: RX - 4, y: 254, font: 'serif-400', size: 88, fill: t.fg }))
   fits('phone name', RX + d.measure(last, { font: 'serif-400', size: 88 }), PR)
   const pDeck = `${hlLead}${PROFILE.deckHighlight}`
-  ph.push(d.text(pDeck, { x: PP, y: 322, font: 'serif-400i', size: 44, fill: t.fg }))
-  ph.push(underline(d, PP + d.measure(hlLead, { font: 'serif-400i', size: 44 }), 330, d.measure(PROFILE.deckHighlight, { font: 'serif-400i', size: 44 }), 3))
+  ph.push(d.text(pDeck, { x: PP, y: 330, font: 'serif-400i', size: 44, fill: t.fg }))
+  ph.push(underline(d, PP + d.measure(hlLead, { font: 'serif-400i', size: 44 }), 338, d.measure(PROFILE.deckHighlight, { font: 'serif-400i', size: 44 }), 3))
   fits('phone deck', PP + d.measure(pDeck, { font: 'serif-400i', size: 44 }), PR)
-  ph.push(liveDot(d, PP + 8, 365, 8, t.green))
-  ph.push(d.text(PROFILE.openTo.headline, { x: PP + 30, y: 376, font: 'sans-600', size: 31, fill: t.fg }))
+  ph.push(liveDot(d, PP + 8, 381, 8, t.green))
+  ph.push(d.text(PROFILE.openTo.headline, { x: PP + 30, y: 392, font: 'sans-600', size: 31, fill: t.fg }))
   const pw = WINS.map((w) => `${w.award.short.replace(' place', '')} · ${w.name}`).join('   ')
-  ph.push(d.text(pw, { x: PP, y: 422, font: 'mono-500', size: 27, tracking: 0.04, upper: true, fill: t.accent }))
+  ph.push(d.text(pw, { x: PP, y: 442, font: 'mono-500', size: 27, tracking: 0.04, upper: true, fill: t.accent }))
   fits('phone wins', PP + d.measure(pw, { font: 'mono-500', size: 27, tracking: 0.04, upper: true }), PR)
   d.add(`<g class="ph">${ph.join('')}</g>`)
   return d.end()
@@ -142,7 +142,7 @@ const MAST_ALT = [
 
 // ───────────────────────────── section heads ─────────────────────────────
 
-const HEAD_H = 84
+const HEAD_H = 92
 export const HEADS = [
   { name: 'b-head-work', title: 'Selected work', note: 'wins and live products first; the rest below' },
   { name: 'b-head-stack', title: 'Toolbox & numbers', note: 'what I ship with, and GitHub, refreshed daily' },
@@ -155,13 +155,13 @@ function renderHead(h) {
     const t = d.t
     const R = FULL - P
     const dt = [
-      d.text(h.title, { x: P - 2, y: 54, font: 'serif-400', size: 44, fill: t.fg }),
-      d.text(h.note, { x: R, y: 52, font: 'serif-400i', size: 17, fill: t.muted, anchor: 'end' }),
-      doubleRule(d, P, R, 70),
+      d.text(h.title, { x: P - 2, y: 56, font: 'serif-400', size: 44, fill: t.fg }),
+      d.text(h.note, { x: R, y: 54, font: 'serif-400i', size: 17, fill: t.muted, anchor: 'end' }),
+      doubleRule(d, P, R, 74),
     ]
     fits(`${h.name} note`, P + d.measure(h.title, { font: 'serif-400', size: 44 }) + 24 + d.measure(h.note, { font: 'serif-400i', size: 17 }), R)
     d.add(`<g class="dt">${dt.join('')}</g>`)
-    d.add(`<g class="ph">${d.text(h.title, { x: PP - 3, y: 58, font: 'serif-400', size: 66, fill: t.fg })}${doubleRule(d, PP, FULL - PP, 72, 3)}</g>`)
+    d.add(`<g class="ph">${d.text(h.title, { x: PP - 3, y: 60, font: 'serif-400', size: 66, fill: t.fg })}${doubleRule(d, PP, FULL - PP, 80, 3)}</g>`)
     return d.end()
   }
 }

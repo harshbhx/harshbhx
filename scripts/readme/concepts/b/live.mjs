@@ -15,7 +15,7 @@ import { int, plural, fmtDay, fmtShare, fit, sizeToFit, istStamp } from '../../l
 
 const W = LAYOUT.half // 415
 const H = 300
-const P = 6
+const P = 20 // same side margin as concepts/b/components.mjs
 const R = W - P
 const KICK = { font: 'mono-500', size: 10.5, tracking: 0.14, upper: true }
 
@@ -50,13 +50,13 @@ function renderNumbers(theme, data) {
   const CW = (R - P) / 2
   cells.forEach(([value, unit, note], i) => {
     const x = P + (i % 2) * CW + (i % 2 ? 18 : 0)
-    const y = 130 + Math.floor(i / 2) * 106
+    const y = 120 + Math.floor(i / 2) * 118
     const size = sizeToFit(d, value, { font: 'serif-400', size: 58, max: CW - 30, min: 34 })
     d.add(d.text(value, { x: x - 2, y, font: 'serif-400', size, fill: t.fg, cls: 'fade-up', style: `animation-delay:${(0.1 + i * 0.07).toFixed(2)}s` }))
     d.add(d.text(unit, { x, y: y + 24, font: 'sans-500', size: 14, fill: t.fg2 }))
     d.add(d.text(note, { x, y: y + 44, ...KICK, fill: t.muted }))
   })
-  d.add(`<path d="M${(P + CW).toFixed(1)} 84V${H - 14}" stroke="${t.ruleSoft}"/><path d="M${P} 189H${R}" stroke="${t.ruleSoft}"/>`)
+  d.add(`<path d="M${(P + CW).toFixed(1)} 84V${H - 14}" stroke="${t.ruleSoft}"/><path d="M${P} 184H${R}" stroke="${t.ruleSoft}"/>`)
   return d.end()
 }
 
