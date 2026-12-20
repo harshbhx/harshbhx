@@ -3,5 +3,6 @@
 // (block order) and TEXT (real-text blocks).
 
 import * as a from './a/index.mjs'
+import * as b from './b/index.mjs'
 
-export const CONCEPTS = { a }
+export const CONCEPTS = { a, b }
