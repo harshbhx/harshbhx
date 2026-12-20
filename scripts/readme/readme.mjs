@@ -1,61 +1,34 @@
 // README.md template. Images are referenced by absolute raw.githubusercontent
 // URLs because GitHub does not rewrite relative paths inside <picture srcset>.
+//
+// The page is the PAGE list of the concept chosen in concept.mjs. Block kinds:
+//  full       one full-width image
+//  pair       two half-width images: side by side on desktop, stacked on phones
+//  links      a row of small button images, each its own link
+//  live-pair  two half-width images rebuilt daily by GitHub Actions (output branch)
+//  text       real Markdown/HTML text from the concept's TEXT
+//  counter    the profile view counter (komarev, see content.mjs COUNTER)
 
-import { PROFILE, LINKS, SECTIONS, ARENA, WORK, PRINCIPLES, HIRE, NOW, STACK, CTA } from './content.mjs'
+import { PROFILE, LINKS, ARENA, WORK, FEATURED, PRINCIPLES, HIRE, NOW, STACK, CTA, COUNTER } from './content.mjs'
 import { LAYOUT } from './lib/theme.mjs'
 import { PAIR_GUTTER, FULL_GUTTER } from './lib/svg.mjs'
+import { CONCEPTS } from './concepts/index.mjs'
+import { CONCEPT } from './concept.mjs'
 
 const REPO = 'harshbhx/harshbhx'
 export const ASSET_BASE = `https://raw.githubusercontent.com/${REPO}/main/assets/`
 export const OUTPUT_BASE = `https://raw.githubusercontent.com/${REPO}/output/`
 
-// Order of blocks on the page.
-//  full       one full-width image
-//  pair       two half-width images: side by side on desktop, stacked on phones
-//  tabs       the contents bar: small images linking to in-page anchors
-//  section    <a name> anchor + that section's header image
-//  live-pair  / live-full: images rebuilt daily by GitHub Actions (output branch)
-//  text       real Markdown/HTML text (selectable, translatable, searchable)
-export const PAGE = [
-  ['full', 'masthead'],
-  ['tabs', ...SECTIONS.map((s) => `tab-${s.key}`)],
-  ['text', 'links'],
-  ['section', 'arena'],
-  ['pair', 'arena-story', 'arena-figure'],
-  ['section', 'work'],
-  ['pair', 'feature-ratchet', 'ratchet-results'],
-  ['pair', 'feature-tarang', 'feature-halo'],
-  ['pair', 'feature-pixelproof', 'feature-modvigil'],
-  ['pair', 'feature-builder', 'feature-agent'],
-  ['pair', 'feature-mealmind', 'house-rules'],
-  ['section', 'hire'],
-  ['pair', 'hire', 'now'],
-  ['section', 'stack'],
-  ['pair', 'stack-a', 'stack-b'],
-  ['live-pair', 'numbers', 'languages'],
-  ['live-full', 'calendar'],
-  ['section', 'contact'],
-  ['full', 'letter'],
-  ['text', 'contact-links'],
-  ['text', 'map'],
-  ['live-full', 'colophon'],
-]
+if (!CONCEPTS[CONCEPT]) throw new Error(`concept.mjs: unknown concept "${CONCEPT}" (have: ${Object.keys(CONCEPTS).join(', ')})`)
+export const ACTIVE = CONCEPTS[CONCEPT]
 
-// Alt text for the images built in CI. README.md is static while the images
-// change daily, so these must stay true whatever the data, the time of the run
-// (the card's kicker says "this morning" / "this evening") or the token (with
-// a STATS_TOKEN private repositories count too). Each SVG's own <desc> carries
-// the exact figures.
-export const LIVE_ALT = {
-  numbers: 'My GitHub numbers: all-time contributions; commits, pull requests, issues and repositories over the last 12 months; and streaks, refreshed daily',
-  languages: 'Languages across my repositories by code size, as counted by GitHub, refreshed daily',
-  calendar: 'My GitHub contribution calendar for the last 12 months, refreshed daily',
-  colophon: 'Colophon: reprinted daily by GitHub Actions, with a live status check of dualmindlab.tech, the Arena, the docs and PixelProof',
-}
+// Asset names are prefixed by concept ("a-hero", "b-masthead"), so one lookup
+// over every concept's page tells build.mjs and live.mjs how to pad each file.
+const ALL_PAGES = Object.values(CONCEPTS).flatMap((c) => c.PAGE)
 
 /** Which side of a pair an asset sits on (build.mjs / live.mjs pad every half). */
 export function pairSide(name) {
-  for (const [kind, a, b] of PAGE) if (kind === 'pair' || kind === 'live-pair') {
+  for (const [kind, a, b] of ALL_PAGES) if (kind === 'pair' || kind === 'live-pair') {
     if (name === a) return 'left'
     if (name === b) return 'right'
   }
@@ -63,7 +36,7 @@ export function pairSide(name) {
 }
 
 /** True for full-width blocks (padded like the halves so card edges line up). */
-export const isFull = (name) => PAGE.some(([kind, n]) => (kind === 'full' || kind === 'live-full') && n === name) || name.startsWith('section-')
+export const isFull = (name) => ALL_PAGES.some(([kind, n]) => (kind === 'full' || kind === 'live-full') && n === name)
 
 // ── Geometry ────────────────────────────────────────────────────────────────
 // github.com draws the profile README in an 846px column on desktop (358px on
@@ -101,45 +74,23 @@ function picture(base, name, alt, width) {
 const linked = (html, href) => (href ? `<a href="${esc(href)}">${html}</a>` : html)
 const a = (label, href) => `<a href="${esc(href)}">${label}</a>`
 
-// Real-text blocks: the secondary links the images cannot carry (one link per
-// image), as real, selectable text. The pitch itself lives in the images
-// (masthead, /now, letter), so these rows are links only. Every line is short
-// enough for a 358px phone column, and breaks are explicit, so no line ever
-// ends on a dangling '·'.
-const TEXT = {
-  // under the contents tabs: the hiring email (role template), then the two places to look me up
-  links: () => `<p align="center">\n${[a('<b>Email me</b>', LINKS.hire.href), a('LinkedIn', LINKS.linkedin.href), a(LINKS.website.value, LINKS.website.href)].join(' · ')}\n</p>`,
-  // under the letter (which links to the role template): the plain address for anything else.
-  // No GitHub link: the reader is already on the profile.
-  'contact-links': () =>
-    `<p align="center">\n${a(`<b>${PROFILE.email}</b>`, LINKS.email.href)}<br>\n${[a('LinkedIn', LINKS.linkedin.href), a('Dev.to', LINKS.devto.href), `Discord:&nbsp;${LINKS.discord.value}`].join(' · ')}\n</p>`,
-  map: () =>
-    [
-      '<details>',
-      `<summary>Where I am — ${PROFILE.city} on GitHub’s interactive map</summary>`,
-      '',
-      '```geojson',
-      JSON.stringify(
-        {
-          type: 'FeatureCollection',
-          features: [
-            {
-              type: 'Feature',
-              geometry: { type: 'Point', coordinates: PROFILE.coords },
-              properties: { title: PROFILE.name, description: `${PROFILE.location} · ${PROFILE.openTo.headline.toLowerCase()}`, 'marker-color': '#C9643C', 'marker-symbol': 'star' },
-            },
-          ],
-        },
-        null,
-        2,
-      ),
-      '```',
-      '',
-      '</details>',
-    ].join('\n'),
+/** komarev badge URL in one theme's colours (same key: only one source loads per view). */
+export function counterUrl(style, colors) {
+  const q = new URLSearchParams({ username: COUNTER.key, label: COUNTER.label, color: colors.color, labelColor: colors.labelColor, style })
+  return `${COUNTER.base}?${q.toString().replace(/\+/g, '%20')}`
 }
 
-export function readme(registry) {
+function counter(concept) {
+  const s = concept.COUNTER_STYLE
+  const alt = `${COUNTER.label}, counted by komarev.com`
+  return [
+    '<p align="center">',
+    `<picture><source media="(prefers-color-scheme: dark)" srcset="${esc(counterUrl(s.style, s.dark))}"><source media="(prefers-color-scheme: light)" srcset="${esc(counterUrl(s.style, s.light))}"><img src="${esc(counterUrl(s.style, s.light))}" alt="${alt}"></picture>`,
+    '</p>',
+  ].join('\n')
+}
+
+export function readme(registry, concept = ACTIVE) {
   const missing = []
   const img = (name, opts = {}) => {
     const e = registry.get(name)
@@ -149,18 +100,24 @@ export function readme(registry) {
     }
     return linked(picture(ASSET_BASE, e.name, e.alt, opts.width ?? displayWidth(e.name) ?? e.width), opts.href ?? e.href)
   }
-  // the colophon's 'reprinted daily by GitHub Actions' links to the runs themselves
-  const LIVE_HREF = { colophon: LINKS.actions.href }
-  const live = (name) => linked(picture(OUTPUT_BASE, name, LIVE_ALT[name], displayWidth(name)), LIVE_HREF[name])
+  const liveByName = new Map(concept.LIVE.map((l) => [l.name, l]))
+  const live = (name) => {
+    const l = liveByName.get(name)
+    if (!l) {
+      missing.push(name)
+      return null
+    }
+    return linked(picture(OUTPUT_BASE, name, l.readmeAlt, displayWidth(name)), l.href)
+  }
   const p = (parts) => (parts.filter(Boolean).length ? `<p align="center">\n${parts.filter(Boolean).join('\n')}\n</p>` : null)
 
   const blocks = []
-  for (const [kind, ...names] of PAGE) {
-    if (kind === 'full' || kind === 'pair') blocks.push(p(names.map((n) => img(n))))
-    else if (kind === 'tabs') blocks.push(p(names.map((n) => img(n, { href: `#user-content-${n.replace(/^tab-/, '')}` }))))
-    else if (kind === 'section') blocks.push(`<a name="${names[0]}"></a>\n\n${p([img(`section-${names[0]}`)]) || ''}`)
+  for (const [kind, ...names] of concept.PAGE) {
+    if (kind === 'full' || kind === 'pair' || kind === 'links') blocks.push(p(names.map((n) => img(n))))
     else if (kind === 'live-pair' || kind === 'live-full') blocks.push(p(names.map(live)))
-    else if (kind === 'text') blocks.push(TEXT[names[0]]())
+    else if (kind === 'text') blocks.push(concept.TEXT[names[0]]({ a, esc }))
+    else if (kind === 'counter') blocks.push(counter(concept))
+    else throw new Error(`readme.mjs: unknown block kind "${kind}"`)
   }
 
   const markdown = [
@@ -178,11 +135,8 @@ export function readme(registry) {
 // engines, translation and anyone with images turned off.
 function plainText() {
   const L = LINKS
-  const S = Object.fromEntries(SECTIONS.map((s) => [s.key, s]))
   const links = (w) => (w.links.length ? ` — ${w.links.map((l) => `[${l.label}](${l.href})`).join(' · ')}` : '')
-  // a detail that is just a domain becomes a link; a one-word value ("Docs") takes a colon
-  const detail = (s) => (/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(s) ? `[${s}](https://${s})` : s)
-  const proof = (x) => `- **${x.value}${/^[A-Z][a-z]+$/.test(x.value) ? ':' : ''}** ${x.label} — ${detail(x.detail)}`
+  const featured = new Set(FEATURED.map((f) => f.key))
   const lines = [
     '<details>',
     '<summary>Plain-text version</summary>',
@@ -193,57 +147,40 @@ function plainText() {
     '',
     PROFILE.intro,
     '',
-    `- **Focus:** ${PROFILE.focus}`,
     `- **${PROFILE.openTo.headline}:** ${PROFILE.openTo.types.join(', ')} · ${PROFILE.openTo.note}`,
     `- **Based in:** ${PROFILE.location} · ${PROFILE.timezone}`,
     '',
-    `**No. ${S.arena.no} — ${S.arena.title}: ${ARENA.name}** (live at [${ARENA.url}](${ARENA.href}))`,
+    '**Featured work**',
     '',
-    `${ARENA.problem} ${ARENA.approach}`,
+    ...FEATURED.map((f) => {
+      const status = f.award.tier === 'live' ? `live, by ${f.award.event}` : f.award.tier === 'built' ? `built for ${f.award.event}` : `${f.award.short}, ${f.award.event}`
+      const w = WORK.find((x) => x.key === f.key)
+      const more = w ? links(w) : ` — [${ARENA.url}](${ARENA.href}) · [Docs](${L.docs.href})`
+      return `- **${f.name}** (${status}) — ${w ? w.summary : `${ARENA.problem} ${ARENA.approach}`}${more}`
+    }),
     '',
-    ...ARENA.proof.map(proof),
-    ...ARENA.decisions.map((x) => `- **${x.title}:** ${x.why}`),
-    `- **Stack:** ${ARENA.stack.join(', ')}`,
-    `- **Request path:** ${ARENA.diagram.join(' → ')}`,
-    `- **Next:** ${ARENA.next}`,
+    '**Also built**',
     '',
-    `**No. ${S.work.no} — ${S.work.title}**`,
+    ...WORK.filter((w) => !featured.has(w.key)).map((w) => `- **${w.name}** — ${w.kind}${w.event ? ` · built ${w.eventPhrase || `for ${w.event}`}` : ''}. ${w.deck}${links(w)}`),
     '',
-    ...WORK.flatMap((w) => [
-      `- **${w.name}** — ${w.kind}${w.event ? ` · built ${w.eventPhrase || `for ${w.event}`}` : ''}${links(w)}`,
-      `  - ${w.deck}`,
-      `  - ${w.summary}`,
-      ...(w.pipeline ? [`  - ${w.pipeline.map((s) => `${s.step} (${s.tool})`).join(' → ')}`] : []),
-      ...(w.rules ? w.rules.map((r) => `  - **${r.rule}:** ${r.detail}`) : []),
-      ...(w.results
-        ? [
-            `  - **${w.results.title}** (${w.results.when}): ${w.results.deck} ${w.results.exams.map((e) => `${e.task}, ${e.exam}: ${e.before.toFixed(1)}% untrained → ${e.after.toFixed(1)}% with the adapter`).join('; ')}.`,
-            `  - ${w.results.facts.map((f) => `${f.approx ? 'About ' : ''}${f.value} ${f.label} ${f.detail}`).join('; ')}.`,
-          ]
-        : []),
-      `  - **Stack:** ${w.stack.join(', ')}`,
-    ]),
-    '',
-    '_House rules_',
-    '',
-    ...PRINCIPLES.map((x, i) => `${i + 1}. **${x.title}.** ${x.why}`),
-    '',
-    `**No. ${S.hire.no} — ${S.hire.title}** (${S.hire.note})`,
+    '**Working together**',
     '',
     HIRE.deck,
     '',
     ...HIRE.services.map((x) => `- **${x.title}** (${x.time}) — ${x.detail}`),
     ...HIRE.terms.map((x) => `- **${x.title}:** ${x.detail}`),
     '',
-    '_Now_',
-    '',
     ...NOW.map((n) => `- **${n.label}:** ${n.text}`),
     '',
-    `**No. ${S.stack.no} — ${S.stack.title}**`,
+    '_How I work_',
+    '',
+    ...PRINCIPLES.map((x, i) => `${i + 1}. **${x.title}.** ${x.why}`),
+    '',
+    '**Toolbox**',
     '',
     ...STACK.map((g) => `- **${g.group}:** ${g.items.map(([, label]) => label).join(', ')}`),
     '',
-    `**No. ${S.contact.no} — ${S.contact.title}**`,
+    '**Contact**',
     '',
     `${CTA.kicker} ${CTA.body} [${L.hire.label}](${L.hire.href}).`,
     '',
