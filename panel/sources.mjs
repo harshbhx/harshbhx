@@ -20,8 +20,7 @@ async function ask(url, options = {}) {
   return r;
 }
 
-export async function github(path, { method = 'GET', body } = {}) {
-  const token = process.env.GITHUB_TOKEN;
+export async function github(path, { method = 'GET', body, token = process.env.GITHUB_TOKEN } = {}) {
   const r = await ask(`https://api.github.com/${path}`, { method, headers: token ? { authorization: `Bearer ${token}` } : {}, ...(body && { body: JSON.stringify(body) }) });
   return r.json();
 }
@@ -49,9 +48,9 @@ export function readTests(repo, readme) {
   return m.slice(1).reduce((sum, n) => sum + Number(n.replaceAll(',', '')), 0);
 }
 
-/** The newest pull request of mine that somebody merged: { repo, at } */
+/** The newest pull request of mine that somebody merged: { repo, at }. Without the token, because GitHub lets a job search in its own repo only. */
 export async function lastMerge() {
-  return newestMerge((await github(`search/issues?per_page=50&sort=updated&order=desc&q=${encodeURIComponent(MERGED)}`)).items);
+  return newestMerge((await github(`search/issues?per_page=50&sort=updated&order=desc&q=${encodeURIComponent(MERGED)}`, { token: null })).items);
 }
 
 export function newestMerge(items) {

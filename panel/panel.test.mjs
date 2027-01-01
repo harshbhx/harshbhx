@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { carve, seat } from './bench.mjs';
 import { draw, label, stamp } from './draw.mjs';
 import { PROJECTS } from './projects.mjs';
-import { findLast, findNewest, newestMerge, readBadge, readGuests, readTests } from './sources.mjs';
+import { findLast, findNewest, lastMerge, newestMerge, readBadge, readGuests, readTests } from './sources.mjs';
 import { sumUp } from './update.mjs';
 
 const file = (f) => readFileSync(new URL(f, import.meta.url), 'utf8');
@@ -109,6 +109,14 @@ test('reads the view badge, the green squares, the tests and the newest merge', 
   assert.throws(() => readTests('probate', 'nothing here'), /doesn't say/);
   const pr = (repo, merged_at) => ({ repository_url: `https://api.github.com/repos/x/${repo}`, pull_request: { merged_at } });
   assert.deepEqual(newestMerge([pr('a', '2026-12-01T00:00:00Z'), pr('b', '2026-12-30T20:38:37Z'), pr('c', null)]), { repo: 'b', at: merge.at });
+});
+
+test('looks for the newest merge without the token, because GitHub lets a job search in its own repo only', async (t) => {
+  const items = [{ repository_url: 'https://api.github.com/repos/x/b', pull_request: { merged_at: '2026-12-30T20:38:37Z' } }];
+  t.mock.method(globalThis, 'fetch', async (_, { headers }) => Response.json({ items: headers.authorization ? [] : items }));
+  const before = process.env.GITHUB_TOKEN;
+  process.env.GITHUB_TOKEN = 'job';
+  try { assert.equal((await lastMerge()).repo, 'b'); } finally { if (before === undefined) delete process.env.GITHUB_TOKEN; else process.env.GITHUB_TOKEN = before; }
 });
 
 // ---------------------------------------------------------------- the bench
