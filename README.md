@@ -1,9 +1,9 @@
 <p>
 <picture>
-<source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/hi-phone-dark.svg">
-<source media="(max-width: 767px)" srcset="assets/hi-phone-light.svg">
-<source media="(prefers-color-scheme: dark)" srcset="assets/hi-wide-dark.svg">
-<img src="assets/hi-wide-light.svg" alt="Hi, I'm Harsh. The arrow points at my photo." width="846">
+<source media="(max-width: 767px)" srcset="assets/hi-phone.svg">
+<source media="(max-width: 1011px)" srcset="assets/hi-tablet.svg">
+<source media="(prefers-color-scheme: dark)" srcset="assets/hi-dark.svg">
+<img src="assets/hi-light.svg" alt="Hi, I'm Harsh. The arrow points at my photo." width="846">
 </picture>
 </p>
 
@@ -17,8 +17,7 @@ Have something you want to build? Write to **harshbhx@gmail.com** or find me on 
 
 <a href="https://ratchet.dualmindlab.tech">
 <picture>
-<source width="94%" media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/ratchet-dark.svg">
-<source width="94%" media="(max-width: 1011px)" srcset="assets/ratchet-light.svg">
+<source width="94%" media="(max-width: 1011px)" srcset="assets/ratchet-small.svg">
 <source media="(prefers-color-scheme: dark)" srcset="assets/ratchet-dark.svg">
 <img align="left" src="assets/ratchet-light.svg" alt="A blue metal ratchet wheel with numbers engraved on it. It clicks forward from 12.8 to 39 and can't go back. Notes in pen: 12.8% before, 25.6% teacher, 39%." width="404">
 </picture>
@@ -40,7 +39,7 @@ Built with Python, FastAPI, NVIDIA Nemotron, LoRA and Cloudflare Workers.
 <br>
 
 <p>
-<a href="https://x.com/SarvamForDevs/status/2112207014785175938"><picture><source width="49%" media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/win-sarvam-dark.svg"><source width="49%" media="(max-width: 767px)" srcset="assets/win-sarvam-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/win-sarvam-dark.svg"><img src="assets/win-sarvam-light.svg" alt="Gold medal, first place. Sarvam." width="24.4%"></picture></a><a href="https://gdg.community.dev/events/details/google-gdg-cloud-rajkot-presents-build-with-ai-agentic-premier-league-with-gdg-cloud-rajkot-amp-gdg-rajkot/"><picture><source width="49%" media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/win-gdg-dark.svg"><source width="49%" media="(max-width: 767px)" srcset="assets/win-gdg-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/win-gdg-dark.svg"><img src="assets/win-gdg-light.svg" alt="Gold medal, first place. Rajkot." width="24.4%"></picture></a><a href="https://devpost.com/software/halo-az5yd4"><picture><source width="49%" media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/win-devpost-dark.svg"><source width="49%" media="(max-width: 767px)" srcset="assets/win-devpost-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/win-devpost-dark.svg"><img src="assets/win-devpost-light.svg" alt="Silver medal, second place. Devpost." width="24.4%"></picture></a><a href="https://github.com/search?q=author%3Aharshbhx+type%3Apr+is%3Amerged+-user%3Aharshbhx+-user%3Adualmindlabs+-user%3ADhairyaPatel-Devloper&type=pullrequests"><picture><source width="49%" media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/win-merged-dark.svg"><source width="49%" media="(max-width: 767px)" srcset="assets/win-merged-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/win-merged-dark.svg"><img src="assets/win-merged-light.svg" alt="A metal hand counter that says 0067 merged. Pull requests." width="24.4%"></picture></a>
+<a href="https://x.com/SarvamForDevs/status/2112207014785175938"><picture><source width="49%" media="(max-width: 767px)" srcset="assets/win-sarvam-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/win-sarvam-dark.svg"><img src="assets/win-sarvam-light.svg" alt="Gold medal, first place. Sarvam." width="24.4%"></picture></a><a href="https://gdg.community.dev/events/details/google-gdg-cloud-rajkot-presents-build-with-ai-agentic-premier-league-with-gdg-cloud-rajkot-amp-gdg-rajkot/"><picture><source width="49%" media="(max-width: 767px)" srcset="assets/win-gdg-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/win-gdg-dark.svg"><img src="assets/win-gdg-light.svg" alt="Gold medal, first place. Rajkot." width="24.4%"></picture></a><a href="https://devpost.com/software/halo-az5yd4"><picture><source width="49%" media="(max-width: 767px)" srcset="assets/win-devpost-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/win-devpost-dark.svg"><img src="assets/win-devpost-light.svg" alt="Silver medal, second place. Devpost." width="24.4%"></picture></a><a href="https://github.com/search?q=author%3Aharshbhx+type%3Apr+is%3Amerged+-user%3Aharshbhx+-user%3Adualmindlabs+-user%3ADhairyaPatel-Devloper&type=pullrequests"><picture><source width="49%" media="(max-width: 767px)" srcset="assets/win-merged-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/win-merged-dark.svg"><img src="assets/win-merged-light.svg" alt="A metal hand counter that says 0067 merged. Pull requests." width="24.4%"></picture></a>
 </p>
 
 First in [Sarvam's Bulbul Build Challenge](https://x.com/SarvamForDevs/status/2112207014785175938) with Tarang FM. First out of 65+ teams at [GDG Cloud Rajkot's Build with AI](https://gdg.community.dev/events/details/google-gdg-cloud-rajkot-presents-build-with-ai-agentic-premier-league-with-gdg-cloud-rajkot-amp-gdg-rajkot/) with LearnMate AI, which Uttam Panara and I built in a day. Second in [Devpost's Build With AI: Basics](https://devpost.com/software/halo-az5yd4) with Halo.
@@ -49,8 +48,7 @@ First in [Sarvam's Bulbul Build Challenge](https://x.com/SarvamForDevs/status/21
 
 <a href="https://tarang-fm.dualmindlab.tech">
 <picture>
-<source width="94%" media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/tarang-fm-dark.svg">
-<source width="94%" media="(max-width: 1011px)" srcset="assets/tarang-fm-light.svg">
+<source width="94%" media="(max-width: 1011px)" srcset="assets/tarang-fm-small.svg">
 <source media="(prefers-color-scheme: dark)" srcset="assets/tarang-fm-dark.svg">
 <img align="right" src="assets/tarang-fm-light.svg" alt="A see-through radio with five coloured tubes, one for each language, running from the dial into the speaker. Note in pen: nobody in here." width="340">
 </picture>
@@ -69,8 +67,7 @@ Built with TypeScript, Cloudflare Workers, Durable Objects and Sarvam's voices. 
 
 <a href="https://halo.dualmindlab.tech">
 <picture>
-<source width="94%" media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/halo-dark.svg">
-<source width="94%" media="(max-width: 1011px)" srcset="assets/halo-light.svg">
+<source width="94%" media="(max-width: 1011px)" srcset="assets/halo-small.svg">
 <source media="(prefers-color-scheme: dark)" srcset="assets/halo-dark.svg">
 <img align="left" src="assets/halo-light.svg" alt="A phone that says: Sam, your teammate from the hackathon. Loves climbing. An earbud lies next to it with a note in pen: you hear it here." width="340">
 </picture>
@@ -91,8 +88,7 @@ Built with TypeScript, React 19 and TensorFlow.js.
 
 <a href="https://arena.dualmindlab.tech">
 <picture>
-<source width="94%" media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/arena-dark.svg">
-<source width="94%" media="(max-width: 1011px)" srcset="assets/arena-light.svg">
+<source width="94%" media="(max-width: 1011px)" srcset="assets/arena-small.svg">
 <source media="(prefers-color-scheme: dark)" srcset="assets/arena-dark.svg">
 <img align="right" src="assets/arena-light.svg" alt="Two fencing masks, A and B. You can't see who is inside. Note in pen: no names until you vote." width="340">
 </picture>
@@ -113,8 +109,7 @@ Built with C#, .NET, PostgreSQL, Azure and Cloudflare.
 
 <a href="https://probate.dualmindlab.tech">
 <picture>
-<source width="94%" media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/probate-dark.svg">
-<source width="94%" media="(max-width: 1011px)" srcset="assets/probate-light.svg">
+<source width="94%" media="(max-width: 1011px)" srcset="assets/probate-small.svg">
 <source media="(prefers-color-scheme: dark)" srcset="assets/probate-dark.svg">
 <img align="left" src="assets/probate-light.svg" alt="A closed envelope with a blue wax seal and an @ pressed into it. On it in pen: for tomorrow." width="340">
 </picture>
@@ -135,8 +130,7 @@ Built with Python, TypeScript, MCP and Fly.io. 800+ tests.
 
 <a href="https://purna.byharsh.cv">
 <picture>
-<source width="94%" media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/purna-dark.svg">
-<source width="94%" media="(max-width: 1011px)" srcset="assets/purna-light.svg">
+<source width="94%" media="(max-width: 1011px)" srcset="assets/purna-small.svg">
 <source media="(prefers-color-scheme: dark)" srcset="assets/purna-dark.svg">
 <img align="right" src="assets/purna-light.svg" alt="A dinner plate from above. One half is eaten clean, the other half hasn't been touched. Note in pen: he didn't see this half." width="340">
 </picture>
@@ -155,7 +149,7 @@ Built with TypeScript, Cloudflare Workers and Lens Studio.
 <br clear="all">
 <br>
 
-<h3><picture><source width="364" media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/head-smaller-dark.svg"><source width="364" media="(max-width: 767px)" srcset="assets/head-smaller-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-smaller-dark.svg"><img src="assets/head-smaller-light.svg" alt="Smaller things I made" width="607"></picture></h3>
+<h3><picture><source width="364" media="(max-width: 767px)" srcset="assets/head-smaller-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-smaller-dark.svg"><img src="assets/head-smaller-light.svg" alt="Smaller things I made" width="607"></picture></h3>
 
 <img src="assets/icon-isle.svg" alt="" align="absmiddle" width="22" height="22"> [Isle of Maybe](https://isle-of-maybe.dualmindlab.tech) hides a new treasure on Reddit every day<br>
 <img src="assets/icon-gavel.svg" alt="" align="absmiddle" width="22" height="22"> [GAVEL](https://github.com/harshbhx/gavel-auction) runs live auctions where every bid is a PayPal hold<br>
@@ -169,7 +163,7 @@ I made GAVEL and ModScrim with Dhairya Patel.
 
 <br>
 
-<h3><picture><source width="314" media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/head-code-dark.svg"><source width="314" media="(max-width: 767px)" srcset="assets/head-code-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-code-dark.svg"><img src="assets/head-code-light.svg" alt="Other people's code" width="524"></picture></h3>
+<h3><picture><source width="314" media="(max-width: 767px)" srcset="assets/head-code-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-code-dark.svg"><img src="assets/head-code-light.svg" alt="Other people's code" width="524"></picture></h3>
 
 - [code-server](https://github.com/coder/code-server/pull/8147) can keep you logged in after you close the browser
 - [AWS Lambda for .NET](https://github.com/aws/aws-lambda-dotnet/pull/2627) warns you about a bad header type while you build
@@ -181,20 +175,19 @@ I made GAVEL and ModScrim with Dhairya Patel.
 
 <br>
 
-<h3><picture><source width="278" media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/head-tools-dark.svg"><source width="278" media="(max-width: 767px)" srcset="assets/head-tools-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-tools-dark.svg"><img src="assets/head-tools-light.svg" alt="What I work with" width="464"></picture></h3>
+<h3><picture><source width="278" media="(max-width: 767px)" srcset="assets/head-tools-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-tools-dark.svg"><img src="assets/head-tools-light.svg" alt="What I work with" width="464"></picture></h3>
 
 <p>
 <picture>
-<source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/keys-phone-dark.svg">
-<source media="(max-width: 767px)" srcset="assets/keys-phone-light.svg">
-<source media="(prefers-color-scheme: dark)" srcset="assets/keys-wide-dark.svg">
-<img src="assets/keys-wide-light.svg" alt="A keyboard with my tools on the keys. TypeScript, JavaScript, Python, C#, Rust, Dart, SQL, HTML, CSS. React, Next.js, Node.js, Hono, FastAPI, .NET, Flutter, three.js. Cloudflare Workers, Durable Objects, Postgres, Redis, Firebase, Azure, Docker. Claude, OpenAI, Gemini, Sarvam, Nemotron, LoRA, MCP, voice agents, evals." width="846">
+<source width="380" media="(max-width: 1011px)" srcset="assets/keys-phone.svg">
+<source media="(prefers-color-scheme: dark)" srcset="assets/keys-dark.svg">
+<img src="assets/keys-light.svg" alt="A keyboard with my tools on the keys. Languages: TypeScript, JavaScript, Python, C#, Rust, Dart, SQL. Frameworks: React, Next.js, Node.js, Hono, FastAPI, .NET, Flutter, three.js. Cloud: AWS, Azure, Google Cloud, Fly.io, Cloudflare, Docker, GitHub Actions. Databases: Postgres, Supabase, Firebase, Redis, SQLite, D1, Durable Objects. AI: Claude, OpenAI, Gemini, Sarvam, LoRA, MCP, voice agents, evals." width="846">
 </picture>
 </p>
 
 <br>
 
-<h3><picture><source width="151" media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/head-me-dark.svg"><source width="151" media="(max-width: 767px)" srcset="assets/head-me-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-me-dark.svg"><img src="assets/head-me-light.svg" alt="About me" width="251"></picture></h3>
+<h3><picture><source width="151" media="(max-width: 767px)" srcset="assets/head-me-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-me-dark.svg"><img src="assets/head-me-light.svg" alt="About me" width="251"></picture></h3>
 
 I grew up in Rajkot. After 10th I picked a diploma in computer science because I wanted to start making websites, and finished it at Darshan University with a CGPA of 8.93. Then I joined Parul University straight into second year. They [wrote about me here](https://www.paruluniversity.ac.in/blog/from-student-project-to-real-ai-work-harsh-bhanushali-and-dualmind-lab/).
 
@@ -204,8 +197,7 @@ I've also freelanced for clients in the UK and Australia, around 300 hours so fa
 
 <a href="mailto:harshbhx@gmail.com">
 <picture>
-<source width="94%" media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/sign-dark.svg">
-<source width="94%" media="(max-width: 1011px)" srcset="assets/sign-light.svg">
+<source width="94%" media="(max-width: 1011px)" srcset="assets/sign-small.svg">
 <source media="(prefers-color-scheme: dark)" srcset="assets/sign-dark.svg">
 <img align="left" src="assets/sign-light.svg" alt="A blue enamel sign that says: Let's build something." width="404">
 </picture>
