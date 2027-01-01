@@ -2,18 +2,19 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { draw } from './draw.js';
-import { readSquares, sumFrom } from './github.js';
+import { readSquares } from './github.js';
+import { PROJECTS } from './projects.js';
 
 const files = ['wide.svg', 'phone.svg'].map((f) => readFileSync(new URL(f, import.meta.url), 'utf8'));
-const wheels = (svg, key) => [...svg.matchAll(new RegExp(`id="${key}-\\d" class="([^"]*)" style="([^"]*)"`, 'g'))].map((m) => ({ how: m[1].slice(2), ...Object.fromEntries(m[2].split(';').map((p) => p.slice(2).split(':').map((v) => (v.length === 1 && /\D/.test(v) ? v : parseFloat(v))))) }));
+const style = (text) => Object.fromEntries(text.split(';').map((p) => p.slice(2).split(':').map((v, i) => (i ? parseFloat(v) : v))));
+const wheels = (svg, key) => [...svg.matchAll(new RegExp(`id="${key}-\\d" class="w ?([^"]*)" style="([^"]*)"`, 'g'))].map((m) => ({ how: m[1], ...style(m[2]) }));
 const shows = (svg, key) => wheels(svg, key).map((w) => w.b % 10).join('');
-const now = { views: 7280, npm: 5213456, speed: 98.44, merged: 67, last: 2 * 3600 + 14 * 60 + 30 };
+const lamps = (svg) => [...svg.matchAll(/id="lamp-\d+" class="lamp([^"]*)"/g)].map((m) => (m[1] === ' off' ? 0 : 1)).join('');
+const all = PROJECTS.map(() => true);
+const now = { views: 7280, up: all, merged: 67, last: 2 * 3600 + 14 * 60 + 30 };
 
 test('every window shows its number, on the laptop and the phone picture', () => {
-  for (const svg of files) {
-    const s = draw(svg, now);
-    assert.deepEqual(['views', 'npm', 'merged', 'h', 'min'].map((k) => shows(s, k)), ['07280', '0005213456', '067', '02', '14']);
-  }
+  for (const svg of files) assert.deepEqual(['views', 'up', 'merged', 'h', 'min'].map((k) => shows(draw(svg, now), k)), ['07280', '13', '067', '02', '14']);
 });
 
 test('the view counter rolls on by one and never back', () => {
@@ -23,11 +24,14 @@ test('the view counter rolls on by one and never back', () => {
   assert.deepEqual(roll(7284, 7285).at(-1), [4, 5]);
 });
 
-test('the download wheels turn at the right speed and start at the right place', () => {
-  const w = wheels(draw(files[0], now), 'npm');
-  assert.ok(Math.abs(w[9].t - 10 / 98.44) < 1e-5); // the last wheel goes round once every ten downloads
-  for (let i = 1; i < 10; i++) assert.ok(Math.abs(w[i - 1].t / w[i].t - 10) < 1e-3);
-  w.forEach((x, i) => assert.equal(Math.floor((-x.d / x.t) * 10 + 1e-4), Number('0005213456'[i])));
+test('there is one lamp for every project, and it goes dark when the project is down', () => {
+  for (const svg of files) {
+    assert.equal(lamps(draw(svg, now)), '1'.repeat(PROJECTS.length));
+    const s = draw(svg, { ...now, up: all.map((_, i) => i !== 3 && i !== 12) });
+    assert.equal(lamps(s), '1110111111110');
+    assert.equal(shows(s, 'up'), '11');
+    assert.equal(lamps(draw(s, now)), '1'.repeat(PROJECTS.length)); // and it comes back
+  }
 });
 
 test('the minutes go on while the page is open', () => {
@@ -45,26 +49,22 @@ test('after a hundred hours it says days and hours', () => {
 
 test('zeros in front are darker, real numbers are not', () => {
   const dark = (key, n) => wheels(draw(files[0], n), key).map((w) => (/zero/.test(w.how) ? 0 : 1)).join('');
-  assert.deepEqual([dark('views', now), dark('npm', now), dark('merged', now), dark('h', now)], ['01111', '0001111111', '011', '11']);
+  assert.deepEqual(['views', 'up', 'merged', 'h'].map((k) => dark(k, now)), ['01111', '11', '011', '11']);
   assert.equal(dark('views', { ...now, views: 10000 }), '11111');
 });
 
 test('a number that is too big stops at all nines', () => assert.equal(shows(draw(files[0], { ...now, merged: 1234 }), 'merged'), '999'));
 
-test('a number nobody knows yet stays as it is in the file', () => {
+test('what nobody knows yet stays as it is in the file', () => {
   const s = draw(files[0], { views: 5 });
-  for (const k of ['npm', 'merged', 'h', 'min']) assert.deepEqual(wheels(s, k), wheels(files[0], k));
-});
-
-test('only versions with my fix count', () => {
-  assert.equal(sumFrom([8, 72, 2], { '7.99.9': 1, '8.72.1': 2, '8.72.2': 10, '8.72.3-alpha.1': 4, '8.79.0': 100, '9.0.0': 1000, '10.1.0': 10000 }), 11110);
-  assert.throws(() => sumFrom([8, 72, 2], { '8.1.0': 5 }), /no numbers/);
+  for (const k of ['up', 'merged', 'h', 'min']) assert.deepEqual(wheels(s, k), wheels(files[0], k));
+  assert.equal(lamps(s), lamps(files[0]));
 });
 
 test('reads the green squares off the page, in any order', () => {
   const day = (i) => new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10);
   const html = Array.from({ length: 366 }, (_, i) => 365 - i).map((i) => `<td tabindex="0" data-ix="1" style="width: 10px" data-date="${day(i)}" id="contribution-day-component-${i % 7}-${i}" data-level="1" role="gridcell" class="ContributionCalendar-day"></td>\n<tool-tip id="tooltip-${i}" for="contribution-day-component-${i % 7}-${i}" popover="manual" class="sr-only">${i % 3 ? `1,${200 + i}` : 'No'} contributions on some day.</tool-tip>`).join('');
-  const all = readSquares(html);
-  assert.deepEqual([all.length, all[0], all[4], all.at(-1).date], [366, { date: '2026-01-01', count: 0 }, { date: '2026-01-05', count: 1204 }, '2027-01-01']);
+  const days = readSquares(html);
+  assert.deepEqual([days.length, days[0], days[4], days.at(-1).date], [366, { date: '2026-01-01', count: 0 }, { date: '2026-01-05', count: 1204 }, '2027-01-01']);
   assert.throws(() => readSquares('<html>something new</html>'), /only 0 squares/);
 });

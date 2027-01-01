@@ -1,28 +1,11 @@
-// What GitHub and npm show to everybody. No key needed.
+// What GitHub shows about me to everybody. No key needed.
 const ME = 'harshbhx';
 const MERGED = `author:${ME} type:pr is:merged -user:${ME} -user:dualmindlabs -user:DhairyaPatel-Devloper`; // other people's projects only
-const FIXED_IN = [8, 72, 2]; // the first typescript-eslint with my fix, github.com/typescript-eslint/typescript-eslint/pull/13104
 
 async function ask(url, headers = {}) {
   const r = await fetch(url, { headers: { 'user-agent': `${ME}-panel`, ...headers }, signal: AbortSignal.timeout(10_000) });
   if (!r.ok) throw new Error(`${new URL(url).hostname} said ${r.status}`);
   return r;
-}
-
-/** Downloads in the last seven days, counting only the versions that have my fix in them. */
-export async function weekOfDownloads() {
-  const { downloads } = await (await ask('https://api.npmjs.org/versions/@typescript-eslint%2Feslint-plugin/last-week')).json();
-  return sumFrom(FIXED_IN, downloads);
-}
-
-export function sumFrom([major, minor, patch], downloads) {
-  let sum = 0;
-  for (const [version, n] of Object.entries(downloads)) {
-    const [a, b, c] = version.split('.').map(Number); // test versions like 8.72.3-alpha.1 give NaN and don't count
-    if (a > major || (a === major && (b > minor || (b === minor && c >= patch)))) sum += Number.isNaN(c) ? 0 : n;
-  }
-  if (!sum) throw new Error('npm gave no numbers');
-  return sum;
 }
 
 export async function mergedPulls() {
