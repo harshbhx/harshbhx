@@ -215,7 +215,7 @@ I made GAVEL and ModScrim with Dhairya Patel.
 <p>
 <picture>
 <source width="380" media="(max-width: 1099px)" srcset="panel/phone.svg">
-<img src="panel/wide.svg" alt="A steel panel with number wheels, like an old counter. It shows my profile views, days coded in the last year, merged pull requests and hours since my last commit. An arrow in pen points at the last wheel of the views: that was you." width="846">
+<img src="panel/wide.svg" alt="A steel panel with number wheels, like an old counter. My profile views. Downloads of typescript-eslint this year, only the versions with my fix in them. My merged pull requests. Hours and minutes since my last commit. Two notes in pen: that was you, and my fix is in every one." width="846">
 </picture>
 </p>
 
