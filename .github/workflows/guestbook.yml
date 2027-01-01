@@ -1,0 +1,50 @@
+name: Guest book
+
+on:
+  issues:
+    types: [opened] # somebody carves their name
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["guestbook/**", ".github/workflows/guestbook.yml"]
+
+permissions:
+  contents: write # to write the names down on the panel branch
+  issues: write # to answer everybody who carved their name
+
+jobs:
+  names:
+    if: github.event_name != 'issues' || startsWith(github.event.issue.title, 'Carve my name')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: guestbook # one at a time. Each run looks at all open issues, so nobody gets lost when GitHub drops a waiting one
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Test
+        run: node --test guestbook/guestbook.test.mjs worker/worker.test.mjs
+
+      - name: Read the guest book
+        run: mkdir out && node guestbook/names.mjs out "$RUNNER_TEMP/thanks.json"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      # One commit that gets replaced every time, so the repo doesn't grow
+      - name: Write the names down
+        working-directory: out
+        run: |
+          git init --quiet --initial-branch=panel
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit --quiet -m "Update the names"
+          git push --quiet --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" panel
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Tell the Worker to look
+        run: curl --silent --show-error --fail --retry 3 --request POST https://readme.byharsh.cv/carved
+
+      - name: Thank everybody who carved their name
+        run: node guestbook/thank.mjs "$RUNNER_TEMP/thanks.json"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
