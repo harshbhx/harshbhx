@@ -165,7 +165,7 @@ I made GAVEL and ModScrim with Dhairya Patel.
 
 <h3><picture><source width="314" media="(max-width: 767px)" srcset="assets/head-code-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-code-dark.svg"><img src="assets/head-code-light.svg" alt="Other people's code" width="524"></picture></h3>
 
-**67 pull requests merged into 25 open source projects, with 210k+ stars between them.** typescript-eslint alone gets 160M downloads a week, and 1M people use Stylus in Chrome.
+**By the end of 2026 I had 67 pull requests merged into 25 open source projects, with 210k+ stars between them.** typescript-eslint alone gets 160M downloads a week, and 1M people use Stylus in Chrome.
 
 <p>
 <a href="https://github.com/search?q=author%3Aharshbhx+type%3Apr+is%3Amerged+-user%3Aharshbhx+-user%3Adualmindlabs+-user%3ADhairyaPatel-Devloper&type=pullrequests">
@@ -183,7 +183,7 @@ I made GAVEL and ModScrim with Dhairya Patel.
 - [typescript-eslint](https://github.com/typescript-eslint/typescript-eslint/pull/13104) stopped complaining about a cast you need
 - [Tabularis](https://github.com/TabularisDB/tabularis/pull/2109) lets you undo what an AI agent did to your database
 
-[See all 67](https://github.com/search?q=author%3Aharshbhx+type%3Apr+is%3Amerged+-user%3Aharshbhx+-user%3Adualmindlabs+-user%3ADhairyaPatel-Devloper&type=pullrequests)
+[See all of them](https://github.com/search?q=author%3Aharshbhx+type%3Apr+is%3Amerged+-user%3Aharshbhx+-user%3Adualmindlabs+-user%3ADhairyaPatel-Devloper&type=pullrequests)
 
 <br>
 
@@ -211,6 +211,13 @@ I made GAVEL and ModScrim with Dhairya Patel.
 - 500 hours of client work under NDA
 - Red Hat System Administration I and Google Cloud skill badges
 - [Written about by Parul University](https://www.paruluniversity.ac.in/blog/from-student-project-to-real-ai-work-harsh-bhanushali-and-dualmind-lab/)
+
+<p>
+<picture>
+<source width="380" media="(max-width: 1099px)" srcset="panel/phone.svg">
+<img src="panel/wide.svg" alt="A steel panel with number wheels, like an old counter. It shows my profile views, days coded in the last year, merged pull requests and hours since my last commit. An arrow in pen points at the last wheel of the views: that was you." width="846">
+</picture>
+</p>
 
 <br>
 
