@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { carve, seat } from './bench.mjs';
 import { draw, label, stamp } from './draw.mjs';
 import { PROJECTS } from './projects.mjs';
-import { findLast, findNewest, newestMerge, readBadge, readTests } from './sources.mjs';
+import { findLast, findNewest, newestMerge, readBadge, readGuests, readTests } from './sources.mjs';
 import { sumUp } from './update.mjs';
 
 const file = (f) => readFileSync(new URL(f, import.meta.url), 'utf8');
@@ -67,14 +68,14 @@ test('the label says what got merged last, and long names still fit', () => {
 });
 
 test('adds the new views to the ones from before, and never goes back', () => {
-  const found = { views: 21, up: all, tests: { a: 1 }, merge, commit: checked - HOUR, square: '2027-01-01 000024' };
+  const found = { views: 21, up: all, tests: { a: 1 }, merge, commit: checked - HOUR, square: '2027-01-01 000024', names: [] };
   const first = sumUp({}, found, checked);
   assert.deepEqual([first.views, first.last], [7300, checked - HOUR]);
   assert.equal(sumUp(first, { ...found, views: 0 }, checked + HOUR).views, 7300);
 });
 
 test('keeps what it knew when a source gives no answer', () => {
-  const first = sumUp({}, { views: 21, up: all, tests: { a: 1, b: 2 }, merge, commit: checked - HOUR, square: '2027-01-01 000024' }, checked);
+  const first = sumUp({}, { views: 21, up: all, tests: { a: 1, b: 2 }, merge, commit: checked - HOUR, square: '2027-01-01 000024', names: ['x'] }, checked);
   assert.deepEqual(sumUp(first, {}, checked + HOUR), { ...first, checked: checked + HOUR });
   assert.deepEqual(sumUp(first, { tests: { b: 5 } }, checked + HOUR).tests, { a: 1, b: 5 });
   assert.deepEqual(sumUp(first, { up: all.map(() => false) }, checked + HOUR).up, all);
@@ -108,4 +109,47 @@ test('reads the view badge, the green squares, the tests and the newest merge', 
   assert.throws(() => readTests('probate', 'nothing here'), /doesn't say/);
   const pr = (repo, merged_at) => ({ repository_url: `https://api.github.com/repos/x/${repo}`, pull_request: { merged_at } });
   assert.deepEqual(newestMerge([pr('a', '2026-12-01T00:00:00Z'), pr('b', '2026-12-30T20:38:37Z'), pr('c', null)]), { repo: 'b', at: merge.at });
+});
+
+// ---------------------------------------------------------------- the bench
+const benches = { wide: file('bench-wide.svg'), phone: file('bench-phone.svg') };
+const issue = (number, login, more = {}) => ({ number, title: 'Carve my name', state: 'open', user: { login, type: 'User' }, ...more });
+const cuts = (svg) => (svg.match(/<g transform="translate\([^>]*scale\([^>]*>/g) ?? []).length;
+const crowd = (many) => Array.from({ length: many }, (_, i) => ({ name: `guest-${i}`, number: i }));
+
+test('only people who sent the right issue get on the bench', () => {
+  const got = readGuests([issue(1, 'ada'), issue(2, 'bob', { title: 'Your site is broken' }), issue(3, 'some-bot', { user: { login: 'some-bot', type: 'Bot' } }), issue(4, 'eve', { pull_request: {} }), issue(5, 'Zed-9', { title: '  carve my name please', state: 'closed' })]);
+  assert.deepEqual(got, [{ name: 'ada', number: 1, open: true }, { name: 'Zed-9', number: 5, open: false }]);
+});
+
+test('nobody gets on twice, but you can come back when somebody carved over you', () => {
+  const { names, already } = seat([{ name: 'ada', number: 1 }, { name: 'bob', number: 2 }, { name: 'ada', number: 3 }]);
+  assert.deepEqual([names, [...already]], [['ada', 'bob'], [3]]);
+  const back = seat([...crowd(60), { name: 'guest-0', number: 99 }]);
+  assert.equal(back.names.length, 61);
+  assert.equal(back.already.size, 0);
+});
+
+test('every name keeps its place when new people come', () => {
+  const where = (svg, name) => svg.split('<g transform=').find((g) => [...g.matchAll(/#k(\d+)-/g)].map((m) => String.fromCharCode(m[1])).join('') === name)?.match(/^"[^"]*"/)[0];
+  for (const [layout, svg] of Object.entries(benches)) {
+    const names = crowd(12).map((g) => g.name);
+    const spot = where(carve(svg, layout, names), 'guest-3');
+    assert.ok(spot);
+    assert.equal(where(carve(svg, layout, [...names, 'x', 'y', 'z']), 'guest-3'), spot);
+  }
+});
+
+test('the bench is never fuller than it can be, and an empty one is fine', () => {
+  for (const [layout, svg] of Object.entries(benches)) {
+    const mine = cuts(carve(svg, layout, []));
+    const full = cuts(carve(svg, layout, crowd(500).map((g) => g.name))) - mine;
+    assert.ok(full >= 20 && full <= 30, `${full} names`);
+    assert.equal(cuts(carve(carve(svg, layout, ['a', 'b']), layout, ['a', 'b', 'c'])) - mine, 3); // drawing again on a finished one works too
+  }
+});
+
+test('a strange name can not break the picture', () => {
+  const s = carve(benches.wide, 'wide', ['<script>alert(1)</script>', 'A'.repeat(39), '-']);
+  assert.doesNotMatch(s, /script/);
 });

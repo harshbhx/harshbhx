@@ -234,3 +234,16 @@ I'd love to collaborate. It can be an internship, a client project or just a fun
 **harshbhx@gmail.com** is the fastest way to reach me. I'm also harshbhx on [LinkedIn](https://www.linkedin.com/in/harshbhx), [X](https://x.com/harshbhx) and [YouTube](https://www.youtube.com/@harshbhx). <img src="https://komarev.com/ghpvc/?username=harshbhx&style=pixel" alt="">
 
 <br clear="all">
+
+<h3><picture><source width="309" media="(max-width: 767px)" srcset="assets/head-bench-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-bench-dark.svg"><img src="assets/head-bench-light.svg" alt="Carve your name" width="515"></picture></h3>
+
+<p>
+<a href="https://github.com/harshbhx/harshbhx/issues/new?title=Carve+my+name&amp;body=Just+press+the+green+button.+Your+GitHub+name+will+be+on+my+bench+a+few+minutes+later.">
+<picture>
+<source width="380" media="(max-width: 1099px)" srcset="https://raw.githubusercontent.com/harshbhx/harshbhx/panel/bench-phone.svg">
+<img src="https://raw.githubusercontent.com/harshbhx/harshbhx/panel/bench-wide.svg" alt="An old wooden school bench from above, with a pen groove, an inkwell full of blue ink and a compass that holds an orange pencil. Carved into the wood: harsh was here, works on my bench, and the names of people who came by. Note in pen: borrow my compass." width="846">
+</picture>
+</a>
+</p>
+
+**[Carve your name](https://github.com/harshbhx/harshbhx/issues/new?title=Carve+my+name&body=Just+press+the+green+button.+Your+GitHub+name+will+be+on+my+bench+a+few+minutes+later.)**, then press the green button on the next page. It's here a few minutes later. There's room for 25 names, and after that a new one goes over the oldest, like on every school bench.

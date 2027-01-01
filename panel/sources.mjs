@@ -1,6 +1,8 @@
-// Where the numbers come from.
+// Where the numbers and the names come from.
 const ME = 'harshbhx';
+const HERE = process.env.GITHUB_REPOSITORY ?? `${ME}/${ME}`;
 const MERGED = `author:${ME} type:pr is:merged -user:${ME} -user:dualmindlabs -user:DhairyaPatel-Devloper`; // other people's projects only
+export const TITLE = 'Carve my name'; // the issue that somebody sends to get on the bench
 
 // What my READMEs say about their tests. "More than 4,500" counts as 4,500
 const TESTS = {
@@ -85,3 +87,17 @@ export function findNewest(weeks) {
   if (!day) throw new Error('no green square at all');
   return `${day.date} ${String(day.contributionCount).padStart(6, '0')}`;
 }
+
+/** Everybody who ever sent the issue, oldest first. The issues are the guest book, so nothing can get lost. */
+export async function guests() {
+  const all = [];
+  for (let page = 1; ; page++) {
+    const some = await github(`repos/${HERE}/issues?state=all&sort=created&direction=asc&per_page=100&page=${page}`);
+    all.push(...some);
+    if (some.length < 100) return readGuests(all);
+  }
+}
+
+export const readGuests = (issues) => issues
+  .filter((i) => !i.pull_request && i.user?.type === 'User' && i.title.trim().toLowerCase().startsWith(TITLE.toLowerCase()))
+  .map((i) => ({ name: i.user.login, number: i.number, open: i.state === 'open' }));
