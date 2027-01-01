@@ -9,9 +9,9 @@
 
 I build AI agents and voice apps, and I test them until something breaks. I'm in my second year of computer science at Parul University in India.
 
-In the last three months of 2026, 67 of my pull requests got merged into other people's projects, like AWS Lambda for .NET, Nitro and code-server (80k stars).
+In the last three months of 2026, 67 of my pull requests got merged into other people's projects, like AWS Lambda for .NET, code-server and typescript-eslint (160M downloads a week).
 
-Have something you want to build? Write to **harshbhx@gmail.com** or find me on [LinkedIn](https://www.linkedin.com/in/harshbhx) and [X](https://x.com/harshbhx).
+You can reach me at **harshbhx@gmail.com**, or on [LinkedIn](https://www.linkedin.com/in/harshbhx) and [X](https://x.com/harshbhx).
 
 <br>
 
@@ -165,13 +165,19 @@ I made GAVEL and ModScrim with Dhairya Patel.
 
 <h3><picture><source width="314" media="(max-width: 767px)" srcset="assets/head-code-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-code-dark.svg"><img src="assets/head-code-light.svg" alt="Other people's code" width="524"></picture></h3>
 
-- [code-server](https://github.com/coder/code-server/pull/8147) can keep you logged in after you close the browser
-- [AWS Lambda for .NET](https://github.com/aws/aws-lambda-dotnet/pull/2627) warns you about a bad header type while you build
-- [Nitro](https://github.com/nitrojs/nitro/pull/5216) can build sites with files over 2 GB
-- [typescript-eslint](https://github.com/typescript-eslint/typescript-eslint/pull/13104) stopped complaining about a cast you need
-- [Tabularis](https://github.com/TabularisDB/tabularis/pull/2109) lets you undo what an AI agent did to your database
+**67 pull requests merged into 25 open source projects, with 210k+ stars between them.**
 
-[All 67 are here](https://github.com/search?q=author%3Aharshbhx+type%3Apr+is%3Amerged+-user%3Aharshbhx+-user%3Adualmindlabs+-user%3ADhairyaPatel-Devloper&type=pullrequests), from 25 projects.
+| Project | What I changed |
+| :-- | :-- |
+| [typescript-eslint](https://github.com/typescript-eslint/typescript-eslint/pull/13104)<br>160M downloads a week | It stopped complaining about a cast you need |
+| [Nitro](https://github.com/nitrojs/nitro/pull/5216)<br>8M downloads a week | It can build sites with files over 2 GB |
+| [code-server](https://github.com/coder/code-server/pull/8147)<br>80k stars, 146M Docker pulls | It can keep you logged in after you close the browser |
+| [Stylus](https://github.com/openstyles/stylus/pull/2291)<br>1M users on Chrome | Its search finds thousands of lost styles again |
+| [AWS Lambda for .NET](https://github.com/aws/aws-lambda-dotnet/pull/2627)<br>6.8M downloads | It warns you about a bad header type while you build |
+| [React Bits](https://github.com/DavidHDev/react-bits/pull/1113)<br>56k stars | Its TypeScript parts install the types they were missing |
+| [Tabularis](https://github.com/TabularisDB/tabularis/pull/2109)<br>5.8k stars | You can undo what an AI agent did to your database |
+
+[See all 67](https://github.com/search?q=author%3Aharshbhx+type%3Apr+is%3Amerged+-user%3Aharshbhx+-user%3Adualmindlabs+-user%3ADhairyaPatel-Devloper&type=pullrequests)
 
 <br>
 
@@ -189,9 +195,14 @@ I made GAVEL and ModScrim with Dhairya Patel.
 
 <h3><picture><source width="151" media="(max-width: 767px)" srcset="assets/head-me-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-me-dark.svg"><img src="assets/head-me-light.svg" alt="About me" width="251"></picture></h3>
 
-I grew up in Rajkot. After 10th I picked a diploma in computer science because I wanted to start making websites, and finished it at Darshan University with a CGPA of 8.93. Then I joined Parul University straight into second year. They [wrote about me here](https://www.paruluniversity.ac.in/blog/from-student-project-to-real-ai-work-harsh-bhanushali-and-dualmind-lab/).
+**I build the agent, then I write the exam it has to pass.**
 
-I've also freelanced for clients in the UK and Australia, around 300 hours so far.
+**I'd rather show you a failed test than a perfect demo.**
+
+- Second year of B.Tech in computer science at Parul University
+- 8.93 CGPA in my diploma at Darshan University
+- Around 300 hours of paid work for clients in the UK and Australia
+- [Written about by Parul University](https://www.paruluniversity.ac.in/blog/from-student-project-to-real-ai-work-harsh-bhanushali-and-dualmind-lab/)
 
 <br>
 
