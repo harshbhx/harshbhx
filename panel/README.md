@@ -1,19 +1,21 @@
-# The live panel
+# The panel
 
-The steel panel on my profile is a picture that gets made new for every visit. It's a small Cloudflare Worker.
+The steel panel on my profile is drawn again every hour by a small GitHub job, `.github/workflows/panel.yml`. It needs no server.
 
-- `worker.js` counts the visits and checks everything else again every hour
-- `projects.js` opens each of my projects and looks who answers. One lamp for each, and it goes dark when a project is down
-- `github.js` reads what GitHub shows about me to everybody, so it needs no key
-- `draw.js` turns the wheels and the lamps in `wide.svg` and `phone.svg`
+- `sources.mjs` gets the profile views, my merged pull requests and my last commit
+- `projects.mjs` opens each of my projects and looks who answers. One lamp for each, and it goes dark when a project is down
+- `draw.mjs` sets the wheels, the lamps and the stamp in `wide.svg` and `phone.svg`
+- `update.mjs` runs all of that and remembers the last numbers
 
-The view counter opens on the last number and rolls on to yours.
+The finished pictures go to the `panel` branch, and my README loads them from there.
 
-The time since my last commit comes from my public pushes. For private repos it only sees that my green square got darker in the last hour. After a hundred hours it says days and hours.
+**Profile views** come from [Komarev's counter](https://github.com/antonkomarev/github-profile-views-counter). An invisible picture at the end of my README does the counting. The first 7,279 are from the counters I used before.
+
+**My last commit** comes from my public pushes. For private repos the job only sees that my green square got darker since the last check, so it takes the middle.
+
+To try it on your own computer:
 
 ```
-npm install
-npm test
-npm run dev
-npm run deploy
+node --test panel/panel.test.mjs
+mkdir out && node panel/update.mjs out
 ```

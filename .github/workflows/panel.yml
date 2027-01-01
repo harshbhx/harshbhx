@@ -1,0 +1,55 @@
+name: Update the panel
+
+on:
+  schedule:
+    - cron: "11,41 * * * *" # GitHub skips some of these when it's busy, so ask twice an hour
+  workflow_dispatch:
+  push:
+    branches: [main, readme-2027]
+    paths: ["panel/**", ".github/workflows/panel.yml"]
+
+permissions:
+  contents: write # to put the pictures on the panel branch
+  actions: write # to keep the schedule on
+
+concurrency:
+  group: panel
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Test
+        run: node --test panel/panel.test.mjs
+
+      - name: Get the numbers from the last check
+        run: |
+          mkdir out
+          git fetch --quiet --depth=1 origin panel && git show FETCH_HEAD:numbers.json > out/numbers.json || echo "no last check, this is the first one"
+
+      - name: Check everything and draw
+        run: node panel/update.mjs out
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      # One commit that gets replaced every time, so the repo doesn't grow
+      - name: Put the pictures on the panel branch
+        working-directory: out
+        run: |
+          git init --quiet --initial-branch=panel
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit --quiet -m "Update the panel"
+          git push --quiet --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" panel
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      # GitHub turns schedules off after 60 days without a commit on the repo. This turns it on again
+      - name: Keep the schedule on
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        run: gh api --method PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/panel.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
