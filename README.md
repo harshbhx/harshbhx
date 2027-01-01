@@ -11,7 +11,7 @@ I build AI agents and voice apps, and I test them until something breaks. I'm in
 
 In the last three months of 2026, 67 of my pull requests got merged into other people's projects, like AWS Lambda for .NET, Nitro and code-server (80k stars).
 
-**I'm looking for an internship.** Write to **harshbhx@gmail.com** or find me on [LinkedIn](https://www.linkedin.com/in/harshbhx) and [X](https://x.com/harshbhx).
+Have something you want to build? Write to **harshbhx@gmail.com** or find me on [LinkedIn](https://www.linkedin.com/in/harshbhx) and [X](https://x.com/harshbhx).
 
 <br>
 
@@ -207,11 +207,11 @@ I've also freelanced for clients in the UK and Australia, around 300 hours so fa
 <source width="94%" media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/sign-dark.svg">
 <source width="94%" media="(max-width: 1011px)" srcset="assets/sign-light.svg">
 <source media="(prefers-color-scheme: dark)" srcset="assets/sign-dark.svg">
-<img align="left" src="assets/sign-light.svg" alt="A blue enamel sign that says: Open to internships." width="404">
+<img align="left" src="assets/sign-light.svg" alt="A blue enamel sign that says: Let's build something." width="404">
 </picture>
 </a>
 
-Remote or in Vadodara, both work for me.
+I'd love to collaborate. It can be an internship, a client project or just a fun idea, remote or in Vadodara.
 
 **harshbhx@gmail.com** is the fastest way to reach me. I'm also harshbhx on [LinkedIn](https://www.linkedin.com/in/harshbhx), [X](https://x.com/harshbhx) and [YouTube](https://www.youtube.com/@harshbhx).
 
