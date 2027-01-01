@@ -214,8 +214,8 @@ I made GAVEL and ModScrim with Dhairya Patel.
 
 <p>
 <picture>
-<source width="380" media="(max-width: 1099px)" srcset="panel/phone.svg">
-<img src="panel/wide.svg" alt="A steel panel with number wheels and lamps, like an old machine. My profile views. How many of my 13 projects are online right now, with a green lamp for each one. My merged pull requests. Hours and minutes since my last commit. Two notes in pen: that was you, and I built all of these." width="846">
+<source width="380" media="(max-width: 1099px)" srcset="https://raw.githubusercontent.com/harshbhx/harshbhx/panel/phone.svg">
+<img src="https://raw.githubusercontent.com/harshbhx/harshbhx/panel/wide.svg" alt="A steel panel with number wheels and lamps, like an old machine. My profile views. How many of my 13 projects are online, with a green lamp for each one. My merged pull requests. Hours and minutes since my last commit. A small stamp says when this was last checked. Two notes in pen: you count too, and I built all of these." width="846">
 </picture>
 </p>
 
@@ -231,6 +231,6 @@ I made GAVEL and ModScrim with Dhairya Patel.
 
 I'd love to collaborate. It can be an internship, a client project or just a fun idea, remote or in Vadodara.
 
-**harshbhx@gmail.com** is the fastest way to reach me. I'm also harshbhx on [LinkedIn](https://www.linkedin.com/in/harshbhx), [X](https://x.com/harshbhx) and [YouTube](https://www.youtube.com/@harshbhx).
+**harshbhx@gmail.com** is the fastest way to reach me. I'm also harshbhx on [LinkedIn](https://www.linkedin.com/in/harshbhx), [X](https://x.com/harshbhx) and [YouTube](https://www.youtube.com/@harshbhx). <img src="https://komarev.com/ghpvc/?username=harshbhx&style=pixel" alt="">
 
 <br clear="all">
