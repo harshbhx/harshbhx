@@ -31,11 +31,20 @@ export async function mergedPulls() {
   return r.total_count;
 }
 
-/** When I last pushed to a public repo. */
-export async function lastPush() {
-  const push = (await github(`users/${ME}/events/public?per_page=100`)).find((e) => e.type === 'PushEvent');
-  if (!push) throw new Error('no push in the public feed');
-  return Date.parse(push.created_at);
+/** My newest commit in a public repo, on any branch. (GitHub's public feed would be simpler, but it skips a lot of pushes.) */
+export async function lastCommit() {
+  const r = await github('graphql', { query: `{ user(login: "${ME}") {
+    repositories(first: 15, privacy: PUBLIC, ownerAffiliations: OWNER, orderBy: { field: PUSHED_AT, direction: DESC }) { nodes {
+      refs(refPrefix: "refs/heads/", first: 10, orderBy: { field: TAG_COMMIT_DATE, direction: DESC }) { nodes { target { ... on Commit { committedDate author { user { login } } } } } }
+    } }
+  } }` });
+  return findLast(r.data.user.repositories.nodes);
+}
+
+export function findLast(repos) {
+  const mine = repos.flatMap((repo) => repo.refs.nodes).map((branch) => branch.target).filter((commit) => commit.author?.user?.login === ME);
+  if (!mine.length) throw new Error('no commit of mine in a public repo');
+  return Math.max(...mine.map((commit) => Date.parse(commit.committedDate)));
 }
 
 /** My newest green square, like "2027-01-01 000024". Commits in private repos are in there too, as a number. */

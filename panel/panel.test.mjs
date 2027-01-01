@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { draw, stamp } from './draw.mjs';
 import { PROJECTS } from './projects.mjs';
-import { findNewest, readBadge } from './sources.mjs';
+import { findLast, findNewest, readBadge } from './sources.mjs';
 import { sumUp } from './update.mjs';
 
 const files = ['wide.svg', 'phone.svg'].map((f) => readFileSync(new URL(f, import.meta.url), 'utf8'));
@@ -54,26 +54,33 @@ test('the stamp says when it was checked, in every month', () => {
 });
 
 test('adds the new views to the ones from before, and never goes back', () => {
-  const found = { views: 21, up: all, merged: 67, push: checked - HOUR, square: '2027-01-01 000024' };
+  const found = { views: 21, up: all, merged: 67, commit: checked - HOUR, square: '2027-01-01 000024' };
   const first = sumUp({}, found, checked);
   assert.deepEqual([first.views, first.merged, first.last], [7300, 67, checked - HOUR]);
   assert.equal(sumUp(first, { ...found, views: 0 }, checked + HOUR).views, 7300);
 });
 
 test('keeps the last number when a source gives no answer', () => {
-  const first = sumUp({}, { views: 21, up: all, merged: 67, push: checked - HOUR, square: '2027-01-01 000024' }, checked);
+  const first = sumUp({}, { views: 21, up: all, merged: 67, commit: checked - HOUR, square: '2027-01-01 000024' }, checked);
   assert.deepEqual(sumUp(first, {}, checked + HOUR), { ...first, checked: checked + HOUR });
   assert.deepEqual(sumUp(first, { up: all.map(() => false) }, checked + HOUR).up, all);
   assert.throws(() => sumUp({}, { views: 1, up: all, merged: 67 }, checked), /no number for last/);
 });
 
-test('private commits count from the green square, public pushes from their own time', () => {
+test('private commits count from the green square, public ones from their own time', () => {
   const old = { views: 7300, up: all, merged: 67, last: checked - 9 * HOUR, square: '2027-01-01 000024', checked };
   const later = checked + HOUR;
-  assert.equal(sumUp(old, { push: old.last, square: '2027-01-01 000030' }, later).last, checked + HOUR / 2);
-  assert.equal(sumUp(old, { push: checked + 600_000, square: '2027-01-01 000030' }, later).last, checked + 600_000);
-  assert.equal(sumUp(old, { push: old.last, square: '2027-01-02 000001' }, later).last, checked + HOUR / 2);
-  assert.equal(sumUp(old, { push: old.last, square: old.square }, later).last, old.last);
+  assert.equal(sumUp(old, { commit: old.last, square: '2027-01-01 000030' }, later).last, checked + HOUR / 2);
+  assert.equal(sumUp(old, { commit: checked + 600_000, square: '2027-01-01 000030' }, later).last, checked + 600_000);
+  assert.equal(sumUp(old, { commit: old.last, square: '2027-01-02 000001' }, later).last, checked + HOUR / 2);
+  assert.equal(sumUp(old, { commit: old.last, square: old.square }, later).last, old.last);
+});
+
+test('finds my newest commit, not the one of the job that draws this', () => {
+  const branch = (committedDate, login) => ({ target: { committedDate, author: { user: login && { login } } } });
+  const repos = [{ refs: { nodes: [branch('2027-01-01T16:00:00Z', 'github-actions[bot]'), branch('2027-01-01T15:54:00Z', 'harshbhx')] } }, { refs: { nodes: [branch('2027-01-01T17:00:00Z', null), branch('2026-12-31T10:00:00Z', 'harshbhx')] } }];
+  assert.equal(findLast(repos), Date.parse('2027-01-01T15:54:00Z'));
+  assert.throws(() => findLast([{ refs: { nodes: [] } }]), /no commit of mine/);
 });
 
 test('reads the view badge and the green squares', () => {

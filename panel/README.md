@@ -11,7 +11,7 @@ The finished pictures go to the `panel` branch, and my README loads them from th
 
 **Profile views** come from [Komarev's counter](https://github.com/antonkomarev/github-profile-views-counter). An invisible picture at the end of my README does the counting. The first 7,279 are from the counters I used before.
 
-**My last commit** comes from my public pushes. For private repos the job only sees that my green square got darker since the last check, so it takes the middle.
+**My last commit** is the newest one in my public repos, on any branch. For private repos the job only sees that my green square got darker since the last check, so it takes the middle.
 
 To try it on your own computer:
 
