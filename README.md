@@ -13,7 +13,7 @@ In the last three months of 2026, 67 of my pull requests got merged into other p
 
 You can reach me at **harshbhx@gmail.com**, or on [LinkedIn](https://www.linkedin.com/in/harshbhx) and [X](https://x.com/harshbhx).
 
-<p>
+<p align="center">
 <a href="https://github.com/harshbhx/harshbhx/tree/main/worker">
 <picture>
 <source width="380" media="(max-width: 1099px)" srcset="https://readme.byharsh.cv/machine-phone.svg">
@@ -50,7 +50,7 @@ Built with Python, FastAPI, NVIDIA Nemotron, LoRA and Cloudflare Workers.
 <br clear="all">
 <br>
 
-<p>
+<p align="center">
 <a href="https://x.com/SarvamForDevs/status/2112207014785175938"><picture><source width="49%" media="(max-width: 767px)" srcset="assets/win-sarvam-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/win-sarvam-dark.svg"><img src="assets/win-sarvam-light.svg" alt="Gold medal, first place. Sarvam." width="24.4%"></picture></a><a href="https://gdg.community.dev/events/details/google-gdg-cloud-rajkot-presents-build-with-ai-agentic-premier-league-with-gdg-cloud-rajkot-amp-gdg-rajkot/"><picture><source width="49%" media="(max-width: 767px)" srcset="assets/win-gdg-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/win-gdg-dark.svg"><img src="assets/win-gdg-light.svg" alt="Gold medal, first place. Rajkot." width="24.4%"></picture></a><a href="https://devpost.com/software/halo-az5yd4"><picture><source width="49%" media="(max-width: 767px)" srcset="assets/win-devpost-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/win-devpost-dark.svg"><img src="assets/win-devpost-light.svg" alt="Silver medal, second place. Devpost." width="24.4%"></picture></a><a href="https://github.com/search?q=author%3Aharshbhx+type%3Apr+is%3Amerged+-user%3Aharshbhx+-user%3Adualmindlabs+-user%3ADhairyaPatel-Devloper&type=pullrequests"><picture><source width="49%" media="(max-width: 767px)" srcset="assets/win-merged-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/win-merged-dark.svg"><img src="assets/win-merged-light.svg" alt="A metal hand counter that says 0067 merged. Pull requests." width="24.4%"></picture></a>
 </p>
 
@@ -167,7 +167,7 @@ Built with TypeScript, Cloudflare Workers and Lens Studio.
 <br clear="all">
 <br>
 
-<h3><picture><source width="364" media="(max-width: 767px)" srcset="assets/head-smaller-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-smaller-dark.svg"><img src="assets/head-smaller-light.svg" alt="Smaller things I made" width="607"></picture></h3>
+<h3><picture><source width="100%" media="(max-width: 1011px)" srcset="assets/head-smaller-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-smaller-dark.svg"><img src="assets/head-smaller-light.svg" alt="Smaller things I made" width="607"></picture></h3>
 
 <img src="assets/icon-isle.svg" alt="" align="absmiddle" width="22" height="22"> [Isle of Maybe](https://isle-of-maybe.dualmindlab.tech) hides a new treasure on Reddit every day<br>
 <img src="assets/icon-gavel.svg" alt="" align="absmiddle" width="22" height="22"> [GAVEL](https://github.com/harshbhx/gavel-auction) runs live auctions where every bid is a PayPal hold<br>
@@ -181,11 +181,11 @@ I made GAVEL and ModScrim with Dhairya Patel.
 
 <br>
 
-<h3><picture><source width="314" media="(max-width: 767px)" srcset="assets/head-code-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-code-dark.svg"><img src="assets/head-code-light.svg" alt="Other people's code" width="524"></picture></h3>
+<h3><picture><source width="100%" media="(max-width: 1011px)" srcset="assets/head-code-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-code-dark.svg"><img src="assets/head-code-light.svg" alt="Other people's code" width="524"></picture></h3>
 
 **By the end of 2026 I had 67 pull requests merged into 25 open source projects, with 210k+ stars between them.** typescript-eslint alone gets 160M downloads a week, and 1M people use Stylus in Chrome.
 
-<p>
+<p align="center">
 <a href="https://github.com/search?q=author%3Aharshbhx+type%3Apr+is%3Amerged+-user%3Aharshbhx+-user%3Adualmindlabs+-user%3ADhairyaPatel-Devloper&type=pullrequests">
 <picture>
 <source width="380" media="(max-width: 1011px)" srcset="assets/gears-phone.svg">
@@ -195,7 +195,7 @@ I made GAVEL and ModScrim with Dhairya Patel.
 </a>
 </p>
 
-<p>
+<p align="center">
 <img src="https://readme.byharsh.cv/label.svg" alt="A blue strip from a label maker that says which project merged my code last, and when." width="400">
 </p>
 
@@ -209,9 +209,9 @@ I made GAVEL and ModScrim with Dhairya Patel.
 
 <br>
 
-<h3><picture><source width="278" media="(max-width: 767px)" srcset="assets/head-tools-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-tools-dark.svg"><img src="assets/head-tools-light.svg" alt="What I work with" width="464"></picture></h3>
+<h3><picture><source width="100%" media="(max-width: 1011px)" srcset="assets/head-tools-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-tools-dark.svg"><img src="assets/head-tools-light.svg" alt="What I work with" width="464"></picture></h3>
 
-<p>
+<p align="center">
 <picture>
 <source width="380" media="(max-width: 1011px)" srcset="assets/keys-phone.svg">
 <source media="(prefers-color-scheme: dark)" srcset="assets/keys-dark.svg">
@@ -221,7 +221,7 @@ I made GAVEL and ModScrim with Dhairya Patel.
 
 <br>
 
-<h3><picture><source width="151" media="(max-width: 767px)" srcset="assets/head-me-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-me-dark.svg"><img src="assets/head-me-light.svg" alt="About me" width="251"></picture></h3>
+<h3><picture><source width="100%" media="(max-width: 1011px)" srcset="assets/head-me-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-me-dark.svg"><img src="assets/head-me-light.svg" alt="About me" width="251"></picture></h3>
 
 **I get a lot of ideas and build only a few. You just scrolled through them.**
 
@@ -251,9 +251,9 @@ I'd love to collaborate. It can be an internship, a client project or just a fun
 
 <br clear="all">
 
-<h3><picture><source width="309" media="(max-width: 767px)" srcset="assets/head-bench-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-bench-dark.svg"><img src="assets/head-bench-light.svg" alt="Carve your name" width="515"></picture></h3>
+<h3><picture><source width="100%" media="(max-width: 1011px)" srcset="assets/head-bench-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-bench-dark.svg"><img src="assets/head-bench-light.svg" alt="Carve your name" width="515"></picture></h3>
 
-<p>
+<p align="center">
 <a href="https://github.com/harshbhx/harshbhx/issues/new?title=Carve+my+name&amp;body=Just+press+the+green+button.+Your+GitHub+name+will+be+on+my+bench+about+a+minute+later.">
 <picture>
 <source width="380" media="(max-width: 1099px)" srcset="https://readme.byharsh.cv/bench-phone.svg">
