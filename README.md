@@ -215,7 +215,7 @@ I made GAVEL and ModScrim with Dhairya Patel.
 <p>
 <picture>
 <source width="380" media="(max-width: 1099px)" srcset="https://raw.githubusercontent.com/harshbhx/harshbhx/panel/phone.svg">
-<img src="https://raw.githubusercontent.com/harshbhx/harshbhx/panel/wide.svg" alt="A steel panel with number wheels and lamps, like an old machine. My profile views. How many of my 13 projects are online, with a green lamp for each one. My merged pull requests. Hours and minutes since my last commit. A small stamp says when this was last checked. Two notes in pen: you count too, and I built all of these." width="846">
+<img src="https://raw.githubusercontent.com/harshbhx/harshbhx/panel/wide.svg" alt="A steel panel with number wheels and lamps, like an old machine. My profile views. How many of my 13 projects are online, with a green lamp for each one. How many tests my code has to pass. Hours and minutes since my last commit. A blue label says which project merged my code last, and a small stamp says when all of this was checked. Two notes in pen: you count too, and I built all of these." width="846">
 </picture>
 </p>
 

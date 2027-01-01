@@ -1,13 +1,15 @@
-// Sets the wheels, the lamps and the stamp. wide.svg and phone.svg are normal pictures, only these parts of them change.
+// Sets the wheels, the lamps, the label and the stamp on the panel. wide.svg and phone.svg are normal pictures, only these parts change.
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
 const digits = (n, wheels) => [...String(Math.min(Math.floor(n), 10 ** wheels - 1)).padStart(wheels, '0')].map(Number);
 const clock = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+const india = (at) => Object.fromEntries(clock.formatToParts(at).map((p) => [p.type, p.value]));
 
 /**
  * n.views    profile views
  * n.up       which projects are online, true or false for every lamp
- * n.merged   merged pull requests
+ * n.tests    how many tests each project has
+ * n.merge    the newest pull request that somebody merged, { repo, at }
  * n.last     when I last committed
  * n.checked  when all of this was checked
  */
@@ -20,7 +22,7 @@ export function draw(svg, n) {
   };
   count('views', n.views, 5);
   count('up', n.up.filter(Boolean).length, 2);
-  count('merged', n.merged, 3);
+  count('tests', Object.values(n.tests).reduce((a, b) => a + b, 0), 4);
 
   const ago = Math.max(0, n.checked - n.last);
   const days = ago >= 100 * HOUR; // the window has two wheels, so after that it says days and hours
@@ -30,22 +32,42 @@ export function draw(svg, n) {
   let out = svg
     .replace(/id="(\w+-\d)" class="w[^"]*" style="[^"]*"/g, (same, id) => `id="${id}" ${wheels[id]}`)
     .replace(/id="lamp-(\d+)" class="[^"]*"/g, (_, i) => `id="lamp-${i}" class="lamp${n.up[i] ? '' : ' off'}"`)
-    .replace(/(<g id="stamp" data-at="([^"]*)">).*?(<\/g>)/, (_, open, at, close) => open + letters(svg, stamp(n.checked), at) + close);
+    .replace(/(<g id="stamp" data-at="([^"]*)">).*?(<\/g><!--\/stamp-->)/, (_, open, at, close) => open + write(svg, stamp(n.checked), at).text + close)
+    .replace(/(<g id="tape" data-at="([^"]*)">).*?(<\/g><!--\/tape-->)/, (_, open, at, close) => open + tape(svg, label(n.merge), at) + close);
   if (days) out = out.replace('id="hours-min"', '$& display="none"').replace('id="days-hours" display="none"', 'id="days-hours"');
   return out;
 }
 
 export function stamp(at) {
-  const p = Object.fromEntries(clock.formatToParts(at).map((x) => [x.type, x.value]));
-  return `checked ${p.day} ${p.month}, ${p.hour}:${p.minute} India time`;
+  const t = india(at);
+  return `checked ${t.day} ${t.month}, ${t.hour}:${t.minute} India time`;
 }
 
-/** Writes a text with the letters that are in the picture. `at` is "left, middle or right, x, y". */
-function letters(svg, text, at) {
-  const [side, x0, y] = at.split(' ');
-  const width = Object.fromEntries([...svg.matchAll(/id="s(\d+)" data-w="([\d.]+)"/g)].map((m) => [m[1], Number(m[2])]));
-  const codes = [...text].map((c) => c.charCodeAt(0));
-  const whole = codes.reduce((sum, c) => sum + width[c], 0);
-  let x = Number(x0) - whole * { left: 0, middle: 0.5, right: 1 }[side];
-  return codes.map((c) => { const use = c === 32 ? '' : `<use href="#s${c}" x="${x.toFixed(2)}" y="${y}"/>`; x += width[c]; return use; }).join('');
+export function label({ repo, at }) {
+  const t = india(at);
+  return `last PR merged: ${repo.length > 32 ? `${repo.slice(0, 30)}..` : repo}, ${t.day} ${t.month}`;
+}
+
+/** Writes with the letters that are in the picture. `at` is "left, middle or right, x, y, size" */
+function write(svg, text, at, spread = 0) {
+  const [side, x, y, size] = at.split(' ');
+  const wide = Object.fromEntries([...svg.matchAll(/id="s(\d+)" data-w="([\d.]+)"/g)].map((m) => [m[1], Number(m[2])]));
+  let end = 0;
+  const all = [...text].map((c) => c.charCodeAt(0)).map((c) => { const use = c === 32 ? '' : `<use href="#s${c}" x="${end.toFixed(1)}"/>`; end += wide[c] + spread; return use; });
+  const k = size / 10;
+  const from = x - (end - spread) * k * { left: 0, middle: 0.5, right: 1 }[side];
+  return { text: `<g transform="translate(${from.toFixed(1)} ${y}) scale(${k})">${all.join('')}</g>`, from, width: (end - spread) * k };
+}
+
+/** A strip from a label maker, as long as the text */
+function tape(svg, text, at) {
+  const [side, x, y, size] = at.split(' ');
+  const pad = 9;
+  const high = size * 2.3;
+  const base = Number(y) + size / 2;
+  const middle = { left: pad, middle: 0, right: -pad }[side];
+  const t = write(svg, text, `${side} ${Number(x) + middle} ${base.toFixed(1)} ${size}`, 0.55);
+  const [l, top, w] = [t.from - pad, y - high / 2, t.width + 2 * pad];
+  const box = (dx, dy, more) => `<rect x="${(l + dx).toFixed(1)}" y="${(top + dy).toFixed(1)}" width="${w.toFixed(1)}" height="${high.toFixed(1)}" rx="1.2" ${more}/>`;
+  return `<g transform="rotate(-.6 ${l.toFixed(1)} ${y})">${box(1, 2, 'opacity=".22"')}${box(0.5, 1, 'opacity=".3"')}${box(0, 0, 'fill="url(#tape-blue)"')}<rect x="${(l + 1).toFixed(1)}" y="${(top + 0.8).toFixed(1)}" width="${(w - 2).toFixed(1)}" height=".8" fill="#fff" opacity=".38"/><g fill="#0b2f86" opacity=".6" transform="translate(.5 .8)">${t.text}</g><g fill="#f5f9ff">${t.text}</g></g>`; // stuck on by hand, so a little crooked
 }
