@@ -201,13 +201,15 @@ I made GAVEL and ModScrim with Dhairya Patel.
 
 <h3><picture><source width="151" media="(max-width: 767px)" srcset="assets/head-me-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-me-dark.svg"><img src="assets/head-me-light.svg" alt="About me" width="251"></picture></h3>
 
+**I get a lot of ideas and build only a few. You just scrolled through them.**
+
 **I build the agent, then I write the exam it has to pass.**
 
 **I'd rather show you a failed test than a perfect demo.**
 
 - Second year of B.Tech in computer science at Parul University
-- 8.93 CGPA in my diploma at Darshan University
-- Around 300 hours of paid work for clients in the UK and Australia
+- 500 hours of client work under NDA
+- Red Hat System Administration I and Google Cloud skill badges
 - [Written about by Parul University](https://www.paruluniversity.ac.in/blog/from-student-project-to-real-ai-work-harsh-bhanushali-and-dualmind-lab/)
 
 <br>
