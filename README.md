@@ -13,8 +13,20 @@ In the last three months of 2026, 67 of my pull requests got merged into other p
 
 You can reach me at **harshbhx@gmail.com**, or on [LinkedIn](https://www.linkedin.com/in/harshbhx) and [X](https://x.com/harshbhx).
 
+<p>
+<a href="https://github.com/harshbhx/harshbhx/tree/main/worker">
+<picture>
+<source width="380" media="(max-width: 1099px)" srcset="https://readme.byharsh.cv/machine-phone.svg">
+<img src="https://readme.byharsh.cv/machine-wide.svg" alt="A blue ball machine with steel pins. An orange ball falls from pin to pin into one of 13 boxes, and the steel balls of everybody who came before make a hill. Number wheels show my profile views and the hours and minutes since my last commit. Under the boxes there is a green lamp for each of my 13 projects that is online. Note in pen: this one is you." width="846">
+</picture>
+</a>
+</p>
+
+Every visit drops one ball. One small [Cloudflare Worker](https://github.com/harshbhx/harshbhx/tree/main/worker) draws it.
+
 <br>
 
+<h3>
 <a href="https://ratchet.dualmindlab.tech">
 <picture>
 <source width="94%" media="(max-width: 1011px)" srcset="assets/ratchet-small.svg">
@@ -22,8 +34,8 @@ You can reach me at **harshbhx@gmail.com**, or on [LinkedIn](https://www.linkedi
 <img align="left" src="assets/ratchet-light.svg" alt="A blue metal ratchet wheel with numbers engraved on it. It clicks forward from 12.8 to 39 and can't go back. Notes in pen: 12.8% before, 25.6% teacher, 39%." width="404">
 </picture>
 </a>
-
-### [Ratchet](https://ratchet.dualmindlab.tech)
+<a href="https://ratchet.dualmindlab.tech">Ratchet</a>
+</h3>
 
 A big AI model teaches a small, cheap one, so you can stop paying for the big one.
 
@@ -46,6 +58,7 @@ First in [Sarvam's Bulbul Build Challenge](https://x.com/SarvamForDevs/status/21
 
 <br>
 
+<h3>
 <a href="https://tarang-fm.dualmindlab.tech">
 <picture>
 <source width="94%" media="(max-width: 1011px)" srcset="assets/tarang-fm-small.svg">
@@ -53,8 +66,8 @@ First in [Sarvam's Bulbul Build Challenge](https://x.com/SarvamForDevs/status/21
 <img align="right" src="assets/tarang-fm-light.svg" alt="A see-through radio with five coloured tubes, one for each language, running from the dial into the speaker. Note in pen: nobody in here." width="340">
 </picture>
 </a>
-
-### [Tarang FM](https://tarang-fm.dualmindlab.tech)
+<a href="https://tarang-fm.dualmindlab.tech">Tarang FM</a>
+</h3>
 
 A radio station in five Indian languages where every host is AI. The news is real, from 160+ feeds. Hold a button, say something, and the host answers you on air.
 
@@ -65,6 +78,7 @@ Built with TypeScript, Cloudflare Workers, Durable Objects and Sarvam's voices. 
 <br clear="all">
 <br>
 
+<h3>
 <a href="https://halo.dualmindlab.tech">
 <picture>
 <source width="94%" media="(max-width: 1011px)" srcset="assets/halo-small.svg">
@@ -72,8 +86,8 @@ Built with TypeScript, Cloudflare Workers, Durable Objects and Sarvam's voices. 
 <img align="left" src="assets/halo-light.svg" alt="A phone that says: Sam, your teammate from the hackathon. Loves climbing. An earbud lies next to it with a note in pen: you hear it here." width="340">
 </picture>
 </a>
-
-### [Halo](https://halo.dualmindlab.tech)
+<a href="https://halo.dualmindlab.tech">Halo</a>
+</h3>
 
 For people who can't recognise faces. Point your phone at someone you've added, and it tells you in your ear who it is and how you know them.
 
@@ -86,6 +100,7 @@ Built with TypeScript, React 19 and TensorFlow.js.
 <br clear="all">
 <br>
 
+<h3>
 <a href="https://arena.dualmindlab.tech">
 <picture>
 <source width="94%" media="(max-width: 1011px)" srcset="assets/arena-small.svg">
@@ -93,8 +108,8 @@ Built with TypeScript, React 19 and TensorFlow.js.
 <img align="right" src="assets/arena-light.svg" alt="Two fencing masks, A and B. You can't see who is inside. Note in pen: no names until you vote." width="340">
 </picture>
 </a>
-
-### [DualMind Arena](https://arena.dualmindlab.tech)
+<a href="https://arena.dualmindlab.tech">DualMind Arena</a>
+</h3>
 
 Two AI models answer your question, and you pick the better one before you see their names. I run it on my own now.
 
@@ -107,6 +122,7 @@ Built with C#, .NET, PostgreSQL, Azure and Cloudflare.
 <br clear="all">
 <br>
 
+<h3>
 <a href="https://probate.dualmindlab.tech">
 <picture>
 <source width="94%" media="(max-width: 1011px)" srcset="assets/probate-small.svg">
@@ -114,8 +130,8 @@ Built with C#, .NET, PostgreSQL, Azure and Cloudflare.
 <img align="left" src="assets/probate-light.svg" alt="A closed envelope with a blue wax seal and an @ pressed into it. On it in pen: for tomorrow." width="340">
 </picture>
 </a>
-
-### [Probate](https://probate.dualmindlab.tech)
+<a href="https://probate.dualmindlab.tech">Probate</a>
+</h3>
 
 An email assistant that dies every night. A small court decides what the next one gets to remember, and then I send it scams.
 
@@ -126,17 +142,19 @@ Built with Python, TypeScript, MCP and Fly.io. 800+ tests.
 [See how it works](https://probate.dualmindlab.tech) &nbsp;&nbsp; [Code](https://github.com/harshbhx/probate) &nbsp;&nbsp; [Video](https://youtu.be/Fv2qa6PdnJU) &nbsp;&nbsp; [Data](https://probate.dualmindlab.tech/data)
 
 <br clear="all">
+<a name="plate"></a>
 <br>
 
-<a href="https://purna.byharsh.cv">
+<h3>
+<a href="https://readme.byharsh.cv/turn">
 <picture>
-<source width="94%" media="(max-width: 1011px)" srcset="assets/purna-small.svg">
-<source media="(prefers-color-scheme: dark)" srcset="assets/purna-dark.svg">
-<img align="right" src="assets/purna-light.svg" alt="A dinner plate from above. One half is eaten clean, the other half hasn't been touched. Note in pen: he didn't see this half." width="340">
+<source width="94%" media="(max-width: 1011px)" srcset="https://readme.byharsh.cv/plate-small.svg">
+<source media="(prefers-color-scheme: dark)" srcset="https://readme.byharsh.cv/plate-dark.svg">
+<img align="right" src="https://readme.byharsh.cv/plate-light.svg" alt="A dinner plate from above. One half is eaten clean, the other half hasn't been touched. Notes in pen: he didn't see this half, and turn it for him. Press the plate and it turns." width="340">
 </picture>
 </a>
-
-### [Purna](https://purna.byharsh.cv)
+<a href="https://purna.byharsh.cv">Purna</a>
+</h3>
 
 After a stroke, a lot of people stop noticing one side of everything. They eat half the plate and think they're done.
 
@@ -177,6 +195,10 @@ I made GAVEL and ModScrim with Dhairya Patel.
 </a>
 </p>
 
+<p>
+<img src="https://readme.byharsh.cv/label.svg" alt="A blue strip from a label maker that says which project merged my code last, and when." width="400">
+</p>
+
 - [code-server](https://github.com/coder/code-server/pull/8147) can keep you logged in after you close the browser
 - [AWS Lambda for .NET](https://github.com/aws/aws-lambda-dotnet/pull/2627) warns you about a bad header type while you build
 - [Nitro](https://github.com/nitrojs/nitro/pull/5216) can build sites with files over 2 GB
@@ -209,15 +231,9 @@ I made GAVEL and ModScrim with Dhairya Patel.
 
 - Second year of B.Tech in computer science at Parul University
 - 500 hours of client work under NDA
+- 6,300+ automated tests in my own projects
 - Red Hat System Administration I and Google Cloud skill badges
 - [Written about by Parul University](https://www.paruluniversity.ac.in/blog/from-student-project-to-real-ai-work-harsh-bhanushali-and-dualmind-lab/)
-
-<p>
-<picture>
-<source width="380" media="(max-width: 1099px)" srcset="https://raw.githubusercontent.com/harshbhx/harshbhx/panel/phone.svg">
-<img src="https://raw.githubusercontent.com/harshbhx/harshbhx/panel/wide.svg" alt="A steel panel with number wheels and lamps, like an old machine. My profile views. How many of my 13 projects are online, with a green lamp for each one. How many tests my code has to pass. Hours and minutes since my last commit. A blue label says which project merged my code last, and a small stamp says when all of this was checked. Two notes in pen: you count too, and I built all of these." width="846">
-</picture>
-</p>
 
 <br>
 
@@ -231,19 +247,19 @@ I made GAVEL and ModScrim with Dhairya Patel.
 
 I'd love to collaborate. It can be an internship, a client project or just a fun idea, remote or in Vadodara.
 
-**harshbhx@gmail.com** is the fastest way to reach me. I'm also harshbhx on [LinkedIn](https://www.linkedin.com/in/harshbhx), [X](https://x.com/harshbhx) and [YouTube](https://www.youtube.com/@harshbhx). <img src="https://komarev.com/ghpvc/?username=harshbhx&style=pixel" alt="">
+**harshbhx@gmail.com** is the fastest way to reach me. I'm also harshbhx on [LinkedIn](https://www.linkedin.com/in/harshbhx), [X](https://x.com/harshbhx) and [YouTube](https://www.youtube.com/@harshbhx).
 
 <br clear="all">
 
 <h3><picture><source width="309" media="(max-width: 767px)" srcset="assets/head-bench-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-bench-dark.svg"><img src="assets/head-bench-light.svg" alt="Carve your name" width="515"></picture></h3>
 
 <p>
-<a href="https://github.com/harshbhx/harshbhx/issues/new?title=Carve+my+name&amp;body=Just+press+the+green+button.+Your+GitHub+name+will+be+on+my+bench+a+few+minutes+later.">
+<a href="https://github.com/harshbhx/harshbhx/issues/new?title=Carve+my+name&amp;body=Just+press+the+green+button.+Your+GitHub+name+will+be+on+my+bench+about+a+minute+later.">
 <picture>
-<source width="380" media="(max-width: 1099px)" srcset="https://raw.githubusercontent.com/harshbhx/harshbhx/panel/bench-phone.svg">
-<img src="https://raw.githubusercontent.com/harshbhx/harshbhx/panel/bench-wide.svg" alt="An old wooden school bench from above, with a pen groove, an inkwell full of blue ink and a compass that holds an orange pencil. Carved into the wood: harsh was here, works on my bench, and the names of people who came by. Note in pen: borrow my compass." width="846">
+<source width="380" media="(max-width: 1099px)" srcset="https://readme.byharsh.cv/bench-phone.svg">
+<img src="https://readme.byharsh.cv/bench-wide.svg" alt="An old wooden school bench from above, with a pen groove, an inkwell full of blue ink and a compass that holds an orange pencil. Carved into the wood: harsh was here, works on my bench, and the names of people who came by. Note in pen: borrow my compass." width="846">
 </picture>
 </a>
 </p>
 
-**[Carve your name](https://github.com/harshbhx/harshbhx/issues/new?title=Carve+my+name&body=Just+press+the+green+button.+Your+GitHub+name+will+be+on+my+bench+a+few+minutes+later.)**, then press the green button on the next page. It's here a few minutes later. There's room for 25 names, and after that a new one goes over the oldest, like on every school bench.
+**[Carve your name](https://github.com/harshbhx/harshbhx/issues/new?title=Carve+my+name&body=Just+press+the+green+button.+Your+GitHub+name+will+be+on+my+bench+about+a+minute+later.)**, then press the green button on the next page. It's here about a minute later. There's room for 25 names, and after that a new one goes over the oldest, like on every school bench.
