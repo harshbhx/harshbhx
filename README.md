@@ -165,17 +165,23 @@ I made GAVEL and ModScrim with Dhairya Patel.
 
 <h3><picture><source width="314" media="(max-width: 767px)" srcset="assets/head-code-small.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/head-code-dark.svg"><img src="assets/head-code-light.svg" alt="Other people's code" width="524"></picture></h3>
 
-**67 pull requests merged into 25 open source projects, with 210k+ stars between them.**
+**67 pull requests merged into 25 open source projects, with 210k+ stars between them.** typescript-eslint alone gets 160M downloads a week, and 1M people use Stylus in Chrome.
 
-| Project | What I changed |
-| :-- | :-- |
-| [typescript-eslint](https://github.com/typescript-eslint/typescript-eslint/pull/13104)<br>160M downloads a week | It stopped complaining about a cast you need |
-| [Nitro](https://github.com/nitrojs/nitro/pull/5216)<br>8M downloads a week | It can build sites with files over 2 GB |
-| [code-server](https://github.com/coder/code-server/pull/8147)<br>80k stars, 146M Docker pulls | It can keep you logged in after you close the browser |
-| [Stylus](https://github.com/openstyles/stylus/pull/2291)<br>1M users on Chrome | Its search finds thousands of lost styles again |
-| [AWS Lambda for .NET](https://github.com/aws/aws-lambda-dotnet/pull/2627)<br>6.8M downloads | It warns you about a bad header type while you build |
-| [React Bits](https://github.com/DavidHDev/react-bits/pull/1113)<br>56k stars | Its TypeScript parts install the types they were missing |
-| [Tabularis](https://github.com/TabularisDB/tabularis/pull/2109)<br>5.8k stars | You can undo what an AI agent did to your database |
+<p>
+<a href="https://github.com/search?q=author%3Aharshbhx+type%3Apr+is%3Amerged+-user%3Aharshbhx+-user%3Adualmindlabs+-user%3ADhairyaPatel-Devloper&type=pullrequests">
+<picture>
+<source width="380" media="(max-width: 1011px)" srcset="assets/gears-phone.svg">
+<source media="(prefers-color-scheme: dark)" srcset="assets/gears-dark.svg">
+<img src="assets/gears-light.svg" alt="25 metal gears that turn together, one for every open source project I have had code merged into. A bigger gear means more stars: code-server 80k, React Bits 56k, typescript-eslint 16k, Stencil 13k, Nitro 11k, Stylus 7k, Kando 6.9k, Tabularis 5.8k. The 67 orange teeth are my merged pull requests. Notes in pen: bigger gear, more stars. The orange teeth are mine." width="846">
+</picture>
+</a>
+</p>
+
+- [code-server](https://github.com/coder/code-server/pull/8147) can keep you logged in after you close the browser
+- [AWS Lambda for .NET](https://github.com/aws/aws-lambda-dotnet/pull/2627) warns you about a bad header type while you build
+- [Nitro](https://github.com/nitrojs/nitro/pull/5216) can build sites with files over 2 GB
+- [typescript-eslint](https://github.com/typescript-eslint/typescript-eslint/pull/13104) stopped complaining about a cast you need
+- [Tabularis](https://github.com/TabularisDB/tabularis/pull/2109) lets you undo what an AI agent did to your database
 
 [See all 67](https://github.com/search?q=author%3Aharshbhx+type%3Apr+is%3Amerged+-user%3Aharshbhx+-user%3Adualmindlabs+-user%3ADhairyaPatel-Devloper&type=pullrequests)
 
