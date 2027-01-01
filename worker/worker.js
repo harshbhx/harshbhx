@@ -1,10 +1,11 @@
-// Everything that is alive in my profile README. One Worker draws all of it, new for every visit.
+// Everything that is alive in my profile README, and the same for your terminal. One Worker draws all of it, new for every visit.
 import { DurableObject } from 'cloudflare:workers';
 import { bench } from './bench.js';
 import * as facts from './facts.js';
 import { label } from './label.js';
 import { machine } from './machine.js';
 import { plate } from './plate.js';
+import { show } from './terminal.js';
 
 const TURNED = 20_000; // the plate stays turned this long, so the person who pressed it can see it
 const log = (event, data) => console.log(JSON.stringify({ event, ...data }));
@@ -53,9 +54,27 @@ export class Readme extends DurableObject {
 
 const picture = async (env, name) => (await env.PICTURES.fetch(`https://pictures/${name}`)).text();
 
+/** Sends the terminal version piece by piece, as fast as the ball falls */
+function film(now) {
+  const pieces = show({ views: now.views, ...known(now) });
+  const bytes = new TextEncoder();
+  return new ReadableStream({
+    async pull(stream) {
+      const { done, value } = pieces.next();
+      if (done) return stream.close();
+      const [wait, text] = value;
+      if (wait) await scheduler.wait(wait);
+      stream.enqueue(bytes.encode(text));
+    },
+  });
+}
+
+/** What the machine shows next to the count. Right after the first start nothing is known yet */
+const known = (now) => ({ up: now.up ?? facts.PROJECTS.map(() => true), ago: Math.max(0, Date.now() - (now.last ?? Date.now())) });
+
 const PICTURES = { machine: ['wide', 'phone'], bench: ['wide', 'phone'], plate: ['dark', 'light', 'small'], label: [undefined] };
 const DRAW = {
-  machine: async (env, size, now) => machine(await picture(env, `machine-${size}.svg`), size, { views: now.views, up: now.up ?? facts.PROJECTS.map(() => true), ago: Math.max(0, Date.now() - (now.last ?? Date.now())) }),
+  machine: async (env, size, now) => machine(await picture(env, `machine-${size}.svg`), size, { views: now.views, ...known(now) }),
   bench: async (env, size, now) => bench(await picture(env, `bench-${size}.svg`), size, now.names ?? [], JSON.parse(await picture(env, 'letters.json'))),
   plate: async (env, theme, now) => plate(await picture(env, Date.now() - now.turned < TURNED ? 'plate-turned.svg' : 'plate.svg'), theme),
   label: async (env, _, now) => label(await picture(env, 'label.svg'), now.merge ?? { repo: 'valkey-glide-ruby', at: Date.parse('2026-12-30T20:38:37Z') }),
@@ -68,6 +87,12 @@ export default {
     const profile = demo ? 'https://github.com/harshbhx/harshbhx/tree/demo' : 'https://github.com/harshbhx';
     const back = (place = '') => new Response(null, { status: 302, headers: { location: profile + place, 'cache-control': 'no-store' } });
     const readme = env.README.getByName('readme', { locationHint: 'enam' }); // GitHub loads the pictures from there
+
+    if (url.hostname === 'harshbhx.cv') { // curl gets the terminal version, a browser gets my profile
+      if (url.pathname !== '/' || !/^(curl|wget)\//i.test(request.headers.get('user-agent') ?? '')) return back();
+      const head = { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store, no-transform' };
+      return request.method === 'GET' ? new Response(film(await readme.look('views', true)), { headers: head }) : new Response(null, { headers: head });
+    }
 
     if (url.pathname === '/carved' && request.method === 'POST') { await readme.carved(); return new Response(null, { status: 204 }); }
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405, headers: { allow: 'GET, HEAD' } });

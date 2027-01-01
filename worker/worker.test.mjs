@@ -6,6 +6,7 @@ import { newestMerge, newestSquare, PROJECTS, sumUp } from './facts.js';
 import { label, says } from './label.js';
 import { machine, pile, TRAY } from './machine.js';
 import { plate } from './plate.js';
+import { pile as terminalPile, show } from './terminal.js';
 
 const picture = (name) => readFileSync(new URL(`pictures/${name}.svg`, import.meta.url), 'utf8');
 const letters = JSON.parse(readFileSync(new URL('pictures/letters.json', import.meta.url), 'utf8'));
@@ -130,4 +131,27 @@ test('keeps what it knew when nobody answers, and sees commits in private repos'
   assert.equal(sumUp(first, { square: '2027-01-01 00027' }, later).last, t + 300_000);
   assert.equal(sumUp(first, { square: '2027-01-02 00001' }, later).last, t + 300_000);
   assert.equal(sumUp(first, { square: '2027-01-01 00026' }, later).last, t - HOUR);
+});
+
+const plain = (text) => text.replace(/\x1b\]8;;[^\x1b]*\x1b\\|\x1b\[[?\d;]*[A-Za-z]/g, '');
+
+test('the terminal version fits into a normal terminal and is over after a few seconds', () => {
+  for (const views of [1, 7300, 7380, 7381, 99999]) {
+    const pieces = [...show({ views, up: all, ago: 26 * 60_000 })];
+    const lines = plain(pieces[0][1]).split('\n').slice(1, -1);
+    assert.equal(lines.length, 23); // 80 x 24 is the smallest one people use
+    assert.ok(lines.every((line) => line.length === 76));
+    assert.match(plain(pieces.map(([, text]) => text).join('')), /hi, i'm harsh/);
+    assert.ok(pieces.reduce((sum, [wait]) => sum + wait, 0) < 5000);
+    assert.ok(Buffer.byteLength(pieces.map(([, text]) => text).join('')) < 40_000);
+    assert.ok(pieces.every(([, text]) => !text.includes('?25l') || text.endsWith('\x1b[?25h'))); // stop it any time, the cursor is always there
+  }
+});
+
+test('the boxes in the terminal never overflow', () => {
+  for (const n of [7200, 7379, 7380]) {
+    const { full, end: [x, y] } = terminalPile(n);
+    assert.equal(full.reduce((a, b) => a + b), (n - 1) % TRAY);
+    assert.ok(Math.max(...full) <= 27 && y >= 30 && y < 40 && x > 0 && x < 72);
+  }
 });

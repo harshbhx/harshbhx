@@ -22,7 +22,7 @@ You can reach me at **harshbhx@gmail.com**, or on [LinkedIn](https://www.linkedi
 </a>
 </p>
 
-Every visit drops one ball. One small [Cloudflare Worker](https://github.com/harshbhx/harshbhx/tree/main/worker) draws it.
+Every visit drops one ball. One small [Cloudflare Worker](https://github.com/harshbhx/harshbhx/tree/main/worker) draws it. You can play it in your terminal too: `curl harshbhx.cv`
 
 <br>
 

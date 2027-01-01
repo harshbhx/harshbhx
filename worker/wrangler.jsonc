@@ -8,6 +8,9 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Readme"] }],
   "triggers": { "crons": ["*/10 * * * *"] },
   "vars": { "START": "7300" }, // views from the counters I used before this one
-  "routes": [{ "pattern": "readme.byharsh.cv", "custom_domain": true }],
+  "routes": [
+    { "pattern": "readme.byharsh.cv", "custom_domain": true }, // the pictures in the README
+    { "pattern": "harshbhx.cv", "custom_domain": true } // the terminal version
+  ],
   "observability": { "enabled": true, "traces": { "enabled": true } }
 }
