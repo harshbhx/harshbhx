@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "harshbhx-readme",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-31",
+  "assets": { "directory": "pictures", "binding": "PICTURES", "run_worker_first": true },
+  "durable_objects": { "bindings": [{ "name": "README", "class_name": "Readme" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Readme"] }],
+  "triggers": { "crons": ["*/10 * * * *"] },
+  "vars": { "START": "7300" }, // views from the counters I used before this one
+  "routes": [{ "pattern": "readme.byharsh.cv", "custom_domain": true }],
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+}
