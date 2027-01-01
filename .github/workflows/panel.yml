@@ -5,7 +5,7 @@ on:
     - cron: "11,41 * * * *" # GitHub skips some of these when it's busy, so ask twice an hour
   workflow_dispatch:
   push:
-    branches: [main, readme-2027]
+    branches: [main]
     paths: ["panel/**", ".github/workflows/panel.yml"]
 
 permissions:
