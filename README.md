@@ -215,7 +215,7 @@ I made GAVEL and ModScrim with Dhairya Patel.
 <picture>
 <source width="380" media="(max-width: 1011px)" srcset="assets/keys-phone.svg">
 <source media="(prefers-color-scheme: dark)" srcset="assets/keys-dark.svg">
-<img src="assets/keys-light.svg" alt="A keyboard with my tools on the keys. Languages: TypeScript, JavaScript, Python, C#, Rust, Dart, SQL. Frameworks: React, Next.js, Node.js, Hono, FastAPI, .NET, Flutter, three.js. Cloud: AWS, Azure, Google Cloud, Fly.io, Cloudflare, Docker, GitHub Actions. Databases: Postgres, Supabase, Firebase, Redis, SQLite, D1, Durable Objects. AI: Claude, OpenAI, Gemini, Sarvam, LoRA, MCP, voice agents, evals." width="846">
+<img src="assets/keys-light.svg" alt="A keyboard with my tools on the keys. Languages: TypeScript, JavaScript, Python, C#, Dart, SQL, HTML, CSS. Frameworks: React, Next.js, Node.js, Hono, FastAPI, .NET, Flutter, three.js. Cloud: AWS, Azure, Google Cloud, Fly.io, Cloudflare, Docker, GitHub Actions. Databases: Postgres, Supabase, Firebase, Redis, SQLite, D1, Durable Objects. AI: Claude, OpenAI, Gemini, Sarvam, LoRA, MCP, voice agents, evals." width="846">
 </picture>
 </p>
 
