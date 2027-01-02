@@ -1,6 +1,7 @@
 // Everything that is alive in my profile README, and the same for your terminal. One Worker draws all of it, new for every visit.
 import { DurableObject } from 'cloudflare:workers';
 import { bench } from './bench.js';
+import { counter } from './counter.js';
 import * as facts from './facts.js';
 import { label } from './label.js';
 import { machine } from './machine.js';
@@ -40,7 +41,7 @@ export class Readme extends DurableObject {
     const now = facts.sumUp(old, found, Date.now());
     if (only) now.asked = old.asked; // only a full look counts as a look
     this.set('facts', now);
-    log('looked', { wanted, trouble, dark: facts.PROJECTS.filter((_, i) => now.up && !now.up[i]), last: now.last, merge: now.merge, names: now.names?.length });
+    log('looked', { wanted, trouble, dark: facts.PROJECTS.filter((_, i) => now.up && !now.up[i]), last: now.last, merge: now.merge, merged: now.merged, names: now.names?.length });
     return now;
   }
 
@@ -72,11 +73,12 @@ function film(now) {
 /** What the machine shows next to the count. Right after the first start nothing is known yet */
 const known = (now) => ({ up: now.up ?? facts.PROJECTS.map(() => true), ago: Math.max(0, Date.now() - (now.last ?? Date.now())) });
 
-const PICTURES = { machine: ['wide', 'phone'], bench: ['wide', 'phone'], plate: ['dark', 'light', 'small'], label: [undefined] };
+const PICTURES = { machine: ['wide', 'phone'], bench: ['wide', 'phone'], plate: ['dark', 'light', 'small'], counter: ['dark', 'light', 'small'], label: [undefined] };
 const DRAW = {
   machine: async (env, size, now) => machine(await picture(env, `machine-${size}.svg`), size, { views: now.views, ...known(now) }),
   bench: async (env, size, now) => bench(await picture(env, `bench-${size}.svg`), size, now.names ?? [], JSON.parse(await picture(env, 'letters.json'))),
   plate: async (env, theme, now) => plate(await picture(env, Date.now() - now.turned < TURNED ? 'plate-turned.svg' : 'plate.svg'), theme),
+  counter: async (env, theme, now) => counter(await picture(env, `counter-${theme}.svg`), now.merged ?? 68),
   label: async (env, _, now) => label(await picture(env, 'label.svg'), now.merge ?? { repo: 'valkey-glide-ruby', at: Date.parse('2026-12-30T20:38:37Z') }),
 };
 

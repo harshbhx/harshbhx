@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { bench, ROOM } from './bench.js';
+import { counter, stops } from './counter.js';
 import { newestMerge, newestSquare, PROJECTS, sumUp } from './facts.js';
 import { label, says } from './label.js';
 import { machine, pile, TRAY } from './machine.js';
@@ -154,4 +155,37 @@ test('the boxes in the terminal never overflow', () => {
     assert.equal(full.reduce((a, b) => a + b), (n - 1) % TRAY);
     assert.ok(Math.max(...full) <= 27 && y >= 30 && y < 40 && x > 0 && x < 72);
   }
+});
+
+// what the four wheels show after one of the clicks
+const shown = (n, click) => Number([3, 2, 1, 0].map((place) => (Math.floor(n / 10 ** place) + stops(n, place)[click]) % 10).join(''));
+
+test('three clicks count up to the real number, also when more wheels have to move', () => {
+  for (const n of [2, 9, 10, 11, 67, 68, 70, 71, 99, 100, 101, 999, 1000, 1001, 9999]) assert.deepEqual([0, 1, 2].map((click) => shown(n, click)), [n - 2, n - 1, n]);
+  assert.deepEqual([0, 1].map((n) => shown(n, 2)), [0, 1]);
+});
+
+test('the wheels only turn forward', () => {
+  for (let n = 0; n <= 9999; n += 1) for (const place of [0, 1, 2, 3]) {
+    const [a, b, c] = stops(n, place);
+    assert.ok(a >= 0 && b >= a && c >= b && (c === 0 || c === 10), `${n} ${place}`);
+  }
+});
+
+test('without animations the counter shows the real number', () => {
+  for (const theme of ['dark', 'light', 'small']) {
+    const svg = counter(picture(`counter-${theme}`), 1068);
+    assert.deepEqual([...svg.matchAll(/<g id="n\d"><use href="#d(\d)" y="0"/g)].map((m) => m[1]), ['1', '0', '6', '8']);
+    assert.match(svg, /prefers-reduced-motion/);
+    assert.doesNotMatch(svg, /<style><\/style>|<g id="wheels"><\/g>/);
+  }
+});
+
+test('the counter goes up with every merge and never back', () => {
+  const merge = (count) => ({ merge: { repo: 'json-schema', at: 2, count } });
+  assert.equal(sumUp({}, merge(67), 5).merged, 67);
+  assert.equal(sumUp({ merged: 67 }, merge(68), 5).merged, 68);
+  assert.equal(sumUp({ merged: 68 }, merge(66), 5).merged, 68);
+  assert.equal(sumUp({ merged: 68 }, {}, 5).merged, 68);
+  assert.deepEqual(sumUp({}, merge(67), 5).merge, { repo: 'json-schema', at: 2 });
 });

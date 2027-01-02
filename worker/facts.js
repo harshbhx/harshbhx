@@ -55,9 +55,10 @@ export function newestSquare(html) {
   return `${newest[0]} ${String(newest[1]).padStart(5, '0')}`;
 }
 
-/** The newest pull request of mine that somebody merged: { repo, at } */
+/** The newest pull request of mine that somebody merged, and how many there are by now: { repo, at, count } */
 export async function merge() {
-  return newestMerge((await (await ask(`https://api.github.com/search/issues?per_page=50&sort=updated&order=desc&q=${encodeURIComponent(MERGED)}`)).json()).items);
+  const { items, total_count: count } = await (await ask(`https://api.github.com/search/issues?per_page=50&sort=updated&order=desc&q=${encodeURIComponent(MERGED)}`)).json();
+  return { ...newestMerge(items), count };
 }
 
 export function newestMerge(items) {
@@ -80,7 +81,8 @@ export function sumUp(old, found, now) {
   const facts = { ...old, asked: now };
   if (up?.some(Boolean)) facts.up = up; // all dark at once means the trouble is on this side
   if (job?.names) facts.names = job.names;
-  for (const m of [pr, job?.merge]) if (m?.at > (facts.merge?.at ?? 0)) facts.merge = m;
+  for (const m of [pr, job?.merge]) if (m?.at > (facts.merge?.at ?? 0)) facts.merge = { repo: m.repo, at: m.at };
+  if (pr?.count) facts.merged = Math.max(old.merged ?? 0, pr.count); // GitHub's search sometimes misses a few
   let last = old.last ?? 0;
   if (job?.last) last = Math.max(last, job.last);
   if (dark) {
